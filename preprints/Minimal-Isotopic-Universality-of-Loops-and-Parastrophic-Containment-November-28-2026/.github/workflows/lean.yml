@@ -1,0 +1,28 @@
+name: Verify Lean and finite witnesses
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify finite tables independently
+        run: python3 verify_witnesses.py
+      - name: Install Elan
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Check Lean proofs
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake update
+          lake exe cache get
+          lake build
+          lake env lean IsotopicUniversality.lean | tee lean-verification.log
+          if grep -q 'sorryAx' lean-verification.log; then
+            echo 'Unexpected sorryAx in theorem dependencies'; exit 1
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lean-verification
+          path: lean-verification.log
