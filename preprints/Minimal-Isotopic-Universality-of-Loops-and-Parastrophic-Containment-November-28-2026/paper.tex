@@ -1,0 +1,144 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,geometry,hyperref}
+\geometry{margin=1in}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Lvar}{\mathcal L}
+\newcommand{\Wvar}{\mathcal W}
+\newcommand{\Vvar}{\mathcal V}
+\title{Minimal Isotopic Universality of Loops\\and Counterexamples to Parastrophic Containment}
+\author{João Víctor de Mello}
+\date{28 November 2026 \\ \small Preprint draft --- pending independent review}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give proposed affirmative and negative answers, respectively, to the two questions on isotopically universal varieties of quasigroups attributed to Kepka and Němec at Loops '03. Minimality of the loop variety follows from a restricted direct power of an arbitrary loop: an isotope that is a loop admits a surjective homomorphism onto a coordinate where its two isotopy parameters are neutral. For the second question we construct an equational class of quasigroups with a left identity, in which right multiplication by that identity is the square of a term-defined permutation. Every loop has an isotope in this class, but the class contains none of the six parastrophic varieties of loops. Explicit finite witnesses of orders three and five establish all six exclusions. A companion Lean 4 formalization draft is provided; it has not yet been compiled. Publication priority is not asserted.
+\end{abstract}
+\noindent\textbf{Keywords:} quasigroup, loop, isotopy, variety, parastrophe, restricted direct power.
+\section{Problem and conventions}
+The problem list \cite{problem} attributes two questions to Tomáš Kepka and Petr Němec at Loops '03, Prague (2003): whether loops constitute a minimal isotopically universal variety, and whether every isotopically universal quasigroup variety must contain the entire loop variety or one of its parastrophes. We interpret these questions in the usual signature of multiplication and two divisions, with nonempty carriers and with no restriction to finite quasigroups. In particular the restricted direct power used below may be infinite.
+
+A quasigroup is a nonempty algebra $(Q,\cdot,\backslash,/)$ satisfying
+\[
+x(x\backslash y)=y,\quad x\backslash(xy)=y,\quad
+(y/x)x=y,\quad (yx)/x=y.
+\]
+A loop has a two-sided identity $e$, which is unique and term-definable, e.g. $x/x=e$. Thus loops form a variety $\Lvar$ in this same signature: one may use the identities $(z/z)x=x$ and $x(z/z)=x$. An isotopy from $P$ to $Q$ is a triple of bijections $\alpha,\beta,\gamma:P\to Q$ such that $\alpha(x)\cdot\beta(y)=\gamma(x*y)$, where $*$ is the product of $P$. An isotopically universal class meets every isotopy class. An isotopically universal variety is minimal if it contains no proper isotopically universal subvariety.
+
+A map preserving multiplication also preserves the two divisions: apply it to $x(x\backslash y)=y$ and $(y/x)x=y$ and use uniqueness of solutions in the codomain. We use the standard closure of varieties under surjective homomorphisms.
+\begin{lemma}[Principal normalization]
+Every quasigroup is isotopic to a loop.
+\end{lemma}
+\begin{proof}
+Fix $a,b\in Q$. Set $x*y=(x/b)(a\backslash y)$. Right division by $b$ and left division by $a$ are bijections, so $*$ is a quasigroup operation and is isotopic to the original product. The element $ab$ is a two-sided identity, since $(ab)/b=a$ and $a\backslash(ab)=b$.
+\end{proof}
+\section{Minimality by coordinate specialization}
+\begin{theorem}\label{min}
+The variety of all loops is a minimal isotopically universal variety. More generally, any class of loops closed under surjective quasigroup homomorphisms and isotopically universal contains every loop.
+\end{theorem}
+\begin{proof}
+Let $\Vvar$ be such a class, and let $L$ be an arbitrary loop with identity $e$. Consider the restricted direct power
+\[
+R=\{(x_n)_{n\geq0}\in L^{\mathbb N}: x_n=e\text{ for all sufficiently large }n\}.
+\]
+All three quasigroup operations act coordinatewise. Since $ee=e$, $e\backslash e=e$ and $e/e=e$, these operations preserve eventual neutrality; hence $R$ is a loop. For each $k\geq0$ the coordinate map $\pi_k:R\to L$ is a surjective homomorphism: a preimage of $x\in L$ has entry $x$ in coordinate $k$ and $e$ elsewhere.
+
+By isotopic universality, choose a loop $P\in\Vvar$ and bijections $\alpha,\beta,\gamma:P\to R$ with
+\begin{equation}\label{iso}
+\alpha(x)\cdot\beta(y)=\gamma(x*y).
+\end{equation}
+Let $p$ denote the identity of $P$. Both $\alpha(p)$ and $\beta(p)$ are eventually $e$, so there exists a coordinate $k$ with
+\[
+\pi_k(\alpha(p))=\pi_k(\beta(p))=e.
+\]
+Applying $\pi_k$ to \eqref{iso}, first at $(x,p)$ and then at $(p,y)$, gives
+\[
+\pi_k\alpha(x)=\pi_k\gamma(x),\qquad
+\pi_k\beta(y)=\pi_k\gamma(y).
+\]
+Therefore $f=\pi_k\circ\gamma:P\to L$ satisfies
+\[
+f(x*y)=\pi_k\alpha(x)\cdot\pi_k\beta(y)=f(x)\cdot f(y).
+\]
+It is surjective because both factors are surjective. Consequently $L\in\Vvar$ by the closure hypothesis. Since $L$ was arbitrary, $\Vvar=\Lvar$ whenever $\Vvar\subseteq\Lvar$. The principal normalization lemma establishes universality of $\Lvar$ itself.
+\end{proof}
+\noindent This proof avoids the construction of free loops and relies only on a countable restricted direct power and closure under homomorphic images. The same reasoning does not automatically address a finite-only variant, because the restricted power can be infinite.
+\section{An equational class outside every parastrophic loop variety}
+For a quasigroup $Q$ with left identity $e$, put
+\[
+\rho_e(x)=(x/e)\backslash e.
+\]
+Define $\Wvar$ by the identities
+\begin{align}
+ x/x&=y/y,\label{left}\\
+ x(z/z)&=\rho_{z/z}(\rho_{z/z}(x)).\label{square}
+\end{align}
+Here $\rho$ is merely an abbreviation for a quasigroup term, not an added operation or constant. The first identity is equivalent to the existence of a left identity: the common value $e=x/x$ satisfies $ex=x$, and conversely a left identity gives $x/x=e$ by uniqueness. Thus \eqref{square} expresses $xe=\rho_e^2(x)$ and both axioms are genuine equations in the three-operation signature.
+\begin{theorem}\label{uni}
+The variety $\Wvar$ is isotopically universal.
+\end{theorem}
+\begin{proof}
+Let $L$ be a loop with identity $e$. Its right-inverse map $r(x)=x\backslash e$ is a bijection with inverse $s(x)=e/x$. Indeed $xr(x)=e$ implies $s(r(x))=x$, and $s(x)x=e$ implies $r(s(x))=x$. Set $f=r\circ r$, and define
+\[
+x*y=f(x)\cdot y.
+\]
+This is a quasigroup isotope via $(f,\operatorname{id},\operatorname{id})$. Since $r(e)=e$, its left identity is $e$. Its divisions are
+\[
+x\backslash_* y=f(x)\backslash y,\qquad
+x/_*y=f^{-1}(x/y).
+\]
+In particular $x/_*e=f^{-1}(x)$ and
+\[
+\rho_e^{*}(x)=(x/_*e)\backslash_*e=x\backslash e=r(x).
+\]
+Hence $x*e=f(x)=r^2(x)=(\rho_e^{*})^2(x)$, proving membership in $\Wvar$. Every quasigroup is isotopic to a loop and isotopy is transitive, so every quasigroup is isotopic to a member of $\Wvar$.
+\end{proof}
+\section{Finite witnesses for all six exclusions}
+\begin{theorem}\label{exclude}
+For each of the six parastrophes $\sigma$, the parastrophic variety $\Lvar^\sigma$ is not contained in $\Wvar$.
+\end{theorem}
+\begin{proof}
+In an ordinary loop the left identity is its two-sided identity, $x/e=x$, and hence $\rho_e(x)=r(x)$. Membership in $\Wvar$ therefore requires $r^2=\operatorname{id}$.
+Consider the following Latin square, defining a loop $L_5$ with identity $0$:
+\begin{center}
+\begin{tabular}{c|ccccc}
+$\cdot$&0&1&2&3&4\\\hline
+0&0&1&2&3&4\\
+1&1&0&3&4&2\\
+2&2&3&4&0&1\\
+3&3&4&1&2&0\\
+4&4&2&0&1&3
+\end{tabular}
+\end{center}
+Each row and column is a permutation of $0,1,2,3,4$, and the first row and column establish the identity. Its right-inverse map has the cycle $(2\;3\;4)$, so $r^2(2)=4\ne2$. Thus $L_5\notin\Wvar$. The opposite loop $L_5^{\mathrm{op}}$ has right-inverse map $r^{-1}$, whose square is likewise nontrivial, so it also lies outside $\Wvar$. This handles the multiplication and opposite multiplication parastrophes.
+
+For the four division parastrophes, start with the cyclic group $C_3$ in additive notation. Their products are either $x*y=x-y$ or $x*y=y-x$, with arithmetic modulo three. In the former case there is no left identity: such an identity $c$ would require $c-y=y$ for all $y$, giving $c=0$ at $y=0$ and a contradiction at $y=1$. In the latter case the left identity is $0$, and direct solution of the division equations gives
+\[
+x/_*0=-x,\qquad \rho_0^*(x)=-x.
+\]
+Thus $(\rho_0^*)^2(x)=x$ whereas $x*0=-x$, which violates \eqref{square} at $x=1$. Both products lie outside $\Wvar$. The assignments are summarized below.
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Parastrophic product&Source loop&Witness product\\\midrule
+$xy$&$L_5$&Original product\\
+$yx$&$L_5$&Opposite product\\
+$x\backslash y$&$C_3$&$y-x$\\
+$y\backslash x$&$C_3$&$x-y$\\
+$x/y$&$C_3$&$x-y$\\
+$y/x$&$C_3$&$y-x$\\\bottomrule
+\end{tabular}
+\end{center}
+Every parastrophic variety therefore has at least one member not in $\Wvar$.
+\end{proof}
+\section{Conclusion and verification status}
+Theorems \ref{min}, \ref{uni} and \ref{exclude} together provide proposed answers ``yes'' and ``no'' to the two questions. The first argument uses only the standard unrestricted notion of a quasigroup variety; the second is an explicit equational counterexample. Neither argument assumes an unproved auxiliary conjecture.
+
+The accompanying Lean source implements quasigroup operations and isotopies, the restricted direct power argument, the equations defining $\Wvar$, and the finite witnesses. It is a formalization draft, not a kernel-checked result at the time of preparation. The problem-list attribution and wording were checked, but the original conference proceedings and publication priority have not been independently established. Independent mathematical review and successful Lean compilation are requested before presenting these results as an established resolution.
+\begin{thebibliography}{9}
+\bibitem{problem} Wikipedia contributors, \emph{List of problems in loop theory and quasigroup theory}, section ``Minimal isotopically universal varieties of quasigroups.'' Accessed 28 November 2026. \href{https://en.wikipedia.org/wiki/List_of_problems_in_loop_theory_and_quasigroup_theory\#Minimal_isotopically_universal_varieties_of_quasigroups}{Problem statement and conference attribution}.
+\end{thebibliography}
+\end{document}
