@@ -1,0 +1,57 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Proper Clique Extension and the Maximum Leaf Number:\\ A Proof of Graffiti.pc Conjecture 161}
+\author{Jo\~ao V\'{i}ctor de Mello}
+\date{November 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give an elementary proof of Conjecture 161 in Ermelinda DeLaVina's \emph{Written on the Wall II}. The argument uses the fact that a subtree of a finite connected graph can be extended to a spanning tree without decreasing its leaf count. In particular, every proper clique of order at least two gives a spanning tree with at least as many leaves as the order of the clique. We also observe that the conjecture follows from the elementary maximum-degree lower bound for the maximum leaf number. No claim of historical priority is made.
+\end{abstract}
+\section{Statement and notation}
+All graphs in this note are finite, nonempty, simple and connected unless otherwise indicated. Write $L_s(G)$ for the largest number of degree-one vertices among the spanning trees of $G$. For the one-vertex graph we set $L_s(G)=0$. For any graph $H$ and vertex $v$, write $N_H(v)$ for its open neighborhood, $\alpha(H)$ for its independence number (with $\alpha(\varnothing)=0$), and
+\[
+\lambda_H(v)=\alpha(H[N_H(v)]).
+\]
+The complement of $G$ is denoted by $\overline G$. Conjecture 161 in the catalogue \cite{wow}, announced on August 8, 2005 and marked open in the November 6, 2026 PDF snapshot (p.~92), asks whether
+\begin{equation}\label{eq:conj}
+ L_s(G)\geq \max_{v\in V(G)}\lambda_{\overline G}(v).
+\end{equation}
+We prove this inequality for all graphs in the stated class.
+\section{Proof by subtree extension}
+\begin{lemma}\label{lem:extension}
+Every subtree $T$ of a connected graph $G$ with at least two vertices extends to a spanning tree of $G$ with at least as many leaves as $T$.
+\end{lemma}
+\begin{proof}
+If $V(T)\ne V(G)$, connectivity supplies an edge $uw$ with $u\in V(T)$ and $w\notin V(T)$. Adjoin $w$ and this edge to $T$. The result is still a tree: attaching one new vertex by one edge preserves connectivity and acyclicity. The new vertex is a leaf. If $u$ was a leaf, it ceases to be one, so the total count is unchanged; otherwise the count increases by one. Repeat until all vertices belong to the tree. Finiteness ensures termination.
+\end{proof}
+\begin{theorem}[Proper clique extension]\label{thm:clique}
+If $G$ has a proper clique $C\subsetneq V(G)$ of size $k\geq 2$, then $L_s(G)\geq k$.
+\end{theorem}
+\begin{proof}
+Connectivity supplies an edge $cw$ with $c\in C$ and $w\notin C$. The edges joining $c$ to the other $k-1$ members of $C$, together with $cw$, form a star subgraph on $k+1$ vertices. It has exactly $k$ leaves. The star need not be induced, which is immaterial. Apply Lemma~\ref{lem:extension}.
+\end{proof}
+\begin{corollary}[Conjecture 161]\label{cor:161}
+Inequality \eqref{eq:conj} holds for every finite nonempty connected simple graph $G$.
+\end{corollary}
+\begin{proof}
+Choose $v$ maximizing $\lambda_{\overline G}(v)$ and an independent set $S$ of size $k=\lambda_{\overline G}(v)$ in $\overline G[N_{\overline G}(v)]$. Every pair of distinct members of $S$ is adjacent in $G$, so $S$ is a clique. Moreover, $v\notin S$, so it is proper. If $k\geq 2$, Theorem~\ref{thm:clique} applies. If $k=0$, the conclusion is automatic. If $k=1$, the graph has at least two vertices; any spanning tree then has at least two leaves. These cases exhaust all possibilities.
+\end{proof}
+\section{A degree bound and sharpness}
+Let $\Delta(G)$ be the maximum degree. A star centered at a vertex of maximum degree, followed by Lemma~\ref{lem:extension}, gives $L_s(G)\geq\Delta(G)$ for $|V(G)|\geq 2$ (the one-edge star has two leaves). A proper clique of order $k$ has a vertex with at least $k-1$ neighbors inside it and at least one outside it. Hence $\Delta(G)\geq k$. Thus the above result is also a direct consequence of the elementary degree bound.
+
+Equality in \eqref{eq:conj} is attained by the following family. Start with a clique $C$ of order $k\geq 2$ and adjoin a path $c-w-v$ at one clique vertex $c$. In this graph $N_{\overline G}(v)=C$, so $\lambda_{\overline G}(v)=k$. The clique bound gives $L_s(G)\geq k$. Every spanning tree contains the two path edges and has the vertices $c,w$ of degree at least two, so it has at most $(k+2)-2=k$ leaves. Thus equality holds in \eqref{eq:conj}.
+\section*{Status and disclosure}
+This is a complete elementary argument for the catalogue statement as printed in the cited snapshot. It is an AI-assisted proof note; independent review and a comprehensive priority search have not been completed. In view of the direct maximum-degree argument, we do not claim a new graph-theoretic technique or historical priority.
+\begin{thebibliography}{9}
+\bibitem{wow} E. DeLaVina, \emph{Written on the Wall II: Conjectures of Graffiti.pc}, Conjecture 161, announced August 8, 2005, PDF snapshot dated November 6, 2026, p.~92. University of Houston--Downtown.\\
+\url{https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/wowiiaii.pdf}
+\end{thebibliography}
+\end{document}
