@@ -1,0 +1,54 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Radial Layers and Maximum-Leaf Spanning Trees:\\ A Proof and Strengthening of Graffiti.pc Conjecture 157}
+\author{Jo\~ao V\'{i}ctor de Mello}
+\date{November 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give an elementary proof of Graffiti.pc Conjecture 157 from Ermelinda DeLaVina's \emph{Written on the Wall II}. A breadth-first spanning tree rooted at any vertex makes every vertex of maximum distance a leaf. Since pendant vertices are leaves of every spanning tree, a simple count of the possible edges in the outer distance layer yields the conjectured bound and a sharper integer-valued inequality. Complete graphs attain the strengthened bound. Historical priority is not asserted.
+\end{abstract}
+\section{Statement and notation}
+Let $G$ be a finite nonempty simple connected graph. Write $L_s(G)$ for the maximum number of degree-one vertices in a spanning tree of $G$, and let $P=\{u\in V(G):\deg_G(u)=1\}$, so that $f_1(G)=|P|$. For $v\in V(G)$, denote its eccentricity by $e(v)=\max_u d_G(v,u)$, and define the outer layer $R_v=\{u:d_G(v,u)=e(v)\}$. The radius is $\operatorname{rad}(G)=\min_v e(v)$ and the set of centers is $C(G)=\{v:e(v)=\operatorname{rad}(G)\}$. For $S\subseteq V(G)$, write $E_G(S)$ for the edges induced by $S$. When $v$ is a center, $R_v$ is precisely the radial circle $R(v)$ in the catalogue.
+
+Conjecture 157, announced August 8, 2005 and marked open in the November 6, 2026 PDF snapshot of \emph{Written on the Wall II} \cite{wow} (p.~90), asks whether
+\begin{equation}\label{eq:conj}
+ L_s(G)\geq f_1(G)+\sqrt{2\max_{v\in C(G)}|E_G(R_v)|}.
+\end{equation}
+We prove the statement for all such graphs.
+\section{Outer layers and pendant vertices}
+\begin{theorem}\label{thm:layer}
+If $G$ has at least two vertices, then
+\[
+L_s(G)\geq |P|+\max_{v\in V(G)}|R_v\setminus P|.
+\]
+For the one-vertex graph the conjecture \eqref{eq:conj} holds with both sides zero.
+\end{theorem}
+\begin{proof}
+Fix $v$. Choose for each $u\ne v$ a neighbor $p(u)$ on a shortest path from $u$ to $v$. The edges $up(u)$ form a spanning tree: iteration of the parent map decreases distance by one and reaches $v$, so the selected graph is connected. There are exactly $|V(G)|-1$ distinct edges, since the endpoints have different distances and the farther endpoint determines the edge. Thus the connected graph is a tree.
+
+Each vertex $u\in R_v$ is different from the root and has no child: a child would have distance $e(v)+1$. Consequently every vertex in $R_v$ is a leaf. Each vertex in $P$ is a leaf of every spanning tree because its unique incident edge must be included. The constructed spanning tree has at least $|P\cup R_v|=|P|+|R_v\setminus P|$ leaves. Maximize over $v$. If $G$ has one vertex, its degree-one count and induced radial edge count are both zero.
+\end{proof}
+\begin{corollary}\label{cor:edge}
+Let $m=\max_{v\in C(G)}|E_G(R_v)|$. Then \eqref{eq:conj} holds. If $m>0$, the stronger inequality
+\begin{equation}\label{eq:sharp}
+ L_s(G)\geq f_1(G)+\left\lceil\frac{1+\sqrt{1+8m}}{2}\right\rceil
+\end{equation}
+holds as well.
+\end{corollary}
+\begin{proof}
+The one-vertex case is already covered. Otherwise, take a center $v$ attaining $m$ and set $k=|R_v\setminus P|$. A pendant vertex in $R_v$ has its unique neighbor in the preceding distance layer, so no edge induced by $R_v$ touches a pendant vertex. Simplicity therefore gives $m\leq \binom{k}{2}$, or $2m\leq k(k-1)\leq k^2$. By Theorem~\ref{thm:layer}, $L_s(G)\geq f_1(G)+k\geq f_1(G)+\sqrt{2m}$, proving the conjecture. For $m>0$, the quadratic inequality $k(k-1)\geq 2m$ implies $k\geq\lceil(1+\sqrt{1+8m})/2\rceil$, yielding \eqref{eq:sharp}. When $m=0$, the appropriate edge-count bound is simply $L_s(G)\geq f_1(G)$.
+\end{proof}
+\section{Sharpness and scope}
+For every complete graph $K_n$ with $n\geq3$, all vertices are centers, $P=\varnothing$, and each outer layer has $n-1$ vertices inducing $\binom{n-1}{2}$ edges. A star is a spanning tree with $n-1$ leaves, and no tree of order $n\geq3$ has more. Thus equality holds in \eqref{eq:sharp} and in Theorem~\ref{thm:layer} for this family.
+
+The proof uses only a standard breadth-first spanning tree construction and elementary counting. It establishes the full catalogue statement as quoted, not historical priority. This note was developed with AI assistance; independent review is welcome. The accompanying code checks finite examples, and the separate Lean draft addresses the abstract counting step only (not a complete graph-theoretic formalization).
+\begin{thebibliography}{9}
+\bibitem{wow} E. DeLaVina, \emph{Written on the Wall II: Conjectures of Graffiti.pc}, Conjecture 157, August 8, 2005. PDF snapshot printed November 6, 2026, p.~90. University of Houston--Downtown. \url{https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/wowiiaii.pdf}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,1 @@
+PASS: 996 connected atlas graphs, 6780 nontrivial rooted BFS checks; complete graphs K3–K30.
