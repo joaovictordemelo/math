@@ -1,0 +1,8 @@
+Degree 1: PASS (2 nonzero word coefficients)
+Degree 2: PASS (2 nonzero word coefficients)
+Degree 3: PASS (6 nonzero word coefficients)
+Degree 4: PASS (4 nonzero word coefficients)
+Degree 5: PASS (30 nonzero word coefficients)
+Degree 6: PASS (28 nonzero word coefficients)
+Degree 7: PASS (126 nonzero word coefficients)
+All checks passed; finite coefficient checks only.

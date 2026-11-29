@@ -1,0 +1,95 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\BCH}{\operatorname{BCH}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\h}{\mathfrak h}
+\newcommand{\m}{\mathfrak m}
+\title{Universal Campbell--Hausdorff Series for Analytic Bol Loops\\\large Intrinsic Exterior-Algebra Reconstruction}
+\author{João Víctor de Mello}
+\date{November 29, 2026 --- preliminary manuscript}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give an all-orders rational recursion for multiplication in exponential coordinates of a local analytic left Bol loop in its Lie-theoretic transversal representation. The coefficients use only the projected binary bracket and the ternary bracket on the tangent space. An auxiliary exterior space encodes iterated brackets without requiring a faithful or canonical enveloping Lie algebra. Analytic convergence follows from the inverse function theorem in the finite-dimensional enveloping algebra. The result is a reconstruction theorem; priority and equivalence with the precise intended scope of the 1999 Campbell--Hausdorff problem require further review. The supplementary Lean source covers elementary projection identities only and is not compiler-verified.
+\end{abstract}
+\section{Setting and statement}
+Let $G$ be a finite-dimensional real local Lie group with Lie algebra $\g$, and let $H$ be a local Lie subgroup with Lie algebra $\h$. Suppose
+\[
+\g=\m\oplus\h,\qquad [[\m,\m],\m]\subseteq\m.
+\]
+In the standard exponential-transversal model of a local analytic Bol loop, the local multiplication is defined by $\exp(x)\exp(y)H=\exp(x\star y)H$ for $x,y\in\m$ sufficiently small. We use this standard Lie-theoretic representation as input (see \cite{nagy}); the reconstruction theorem below is stated explicitly for such a model. Let $P$ be projection onto $\m$ along $\h$ and $R=1-P$. On $B=\m$ put
+\[
+b(x,y)=P[x,y],\qquad T(x,y,z)=[[x,y],z].
+\]
+These conventions fix the signs of the tangent operations.
+\begin{theorem}\label{thm:main}
+For every exponential-transversal model as above, there are universal homogeneous rational expressions $F_n$ in $b$ and $T$ of total degree $n$ such that $x\star y=\sum_{n\geq1}F_n(x,y)$ locally. The expressions are computable by the finite recursion in Section~\ref{sec:recursion}, independent of the chosen realization, and the series converges near zero.
+\end{theorem}
+\section{Intrinsic bracket lifting}
+Put $W=B\oplus\bigwedge^2 B$. Define the linear map $\beta(u\wedge v)=b(u,v)$ and the linear family $D_{u\wedge v}(z)=T(u,v,z)$. They are well-defined by alternation of the first two inputs. Write $D_p^{(2)}(u\wedge v)=D_pu\wedge v+u\wedge D_pv$ for the induced action on the exterior square. Define a bilinear operation
+\begin{equation}\label{eq:lift}
+\{(x,p),(y,q)\}=\big(D_py-D_qx,\ x\wedge y+D_p^{(2)}q\big).
+\end{equation}
+This operation need not itself be a Lie bracket. Define $\Phi:W\to\g$ by $\Phi(x,u\wedge v)=x+[u,v]$, with linear extension on the second component.
+\begin{lemma}\label{lem:lift}
+$\Phi\{A,C\}=[\Phi A,\Phi C]$ for all $A,C\in W$.
+\end{lemma}
+\begin{proof}
+The mixed brackets follow from the definition of $T$ and antisymmetry. For $p=u\wedge v$ and $q=a\wedge c$, Jacobi gives
+\[
+[[u,v],[a,c]]=[T(u,v,a),c]+[a,T(u,v,c)].
+\]
+By bilinearity this is the image of $D_p^{(2)}q$ for all $p,q$. The remaining term $x\wedge y$ maps to $[x,y]$, proving the identity.
+\end{proof}
+Define $\Pi(x,p)=x+\beta(p)$, $\mathcal P(x,p)=(x+\beta(p),0)$ and $\mathcal R(x,p)=(-\beta(p),p)$. These are complementary projections on $W$ (with $\Pi$ valued in $B$). Direct substitution gives
+\[
+\Phi\mathcal P=P\Phi,\qquad \Phi\mathcal R=R\Phi,\qquad \Pi=P\Phi.
+\]
+No injectivity or surjectivity of $\Phi$ is required.
+\section{Dynkin coefficients and the recursion}\label{sec:recursion}
+In the completed free associative algebra over $\mathbb Q$ on $X,Y$, define $C=\log(e^Xe^Y)=\sum_{n\geq1}C_n$. Write $C_n=\sum_{|w|=n}c_w w$. These coefficients are explicitly obtained by truncating the exponential and logarithm power series to degree $n$.
+
+The classical Dynkin--Specht--Wever identity states that on a homogeneous Lie polynomial of degree $n$, the linear operator replacing a word by its left-nested commutator is multiplication by $n$. Hence $C_n=\frac1n\sum c_w\gamma(w)$, where $\gamma(z_1\cdots z_n)=[\cdots[[z_1,z_2],z_3],\ldots,z_n]$ and $\gamma(z)=z$. Define $\widehat C_n$ by this particular expression with each commutator replaced by \eqref{eq:lift}. This choice of word representative is fixed; no Jacobi identity on $W$ is asserted. Lemma~\ref{lem:lift} implies $\Phi\widehat C(A,S)=\BCH(\Phi A,\Phi S)$ coefficientwise for formal series of positive degree.
+
+Use $\widehat x=(x,0)$, $\widehat y=(y,0)$. Starting with empty partial sums, let $A_{<n}=\sum_{j<n}A_j$ and $S_{<n}=\sum_{j<n}S_j$. If $[\cdot]_n$ extracts total homogeneous degree $n$, set
+\begin{align}
+E_n&=\widehat C_n(\widehat x,\widehat y)-[\widehat C(A_{<n},S_{<n})]_n,\\
+A_n&=\mathcal P E_n,\quad S_n=\mathcal R E_n,\quad F_n=\Pi E_n.\label{eq:rec}
+\end{align}
+Each step requires only finitely many rational operations and evaluations of $b,T$ and exterior products. The exterior products are bookkeeping: expanding the sums into pure wedges and applying $\Pi$ leaves rational expressions in $b,T$.
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The linear term of $\widehat C(A,S)$ is $A+S$. A nonlinear monomial involving an input of degree $n$ has degree at least $n+1$. Thus at degree $n$ the new contribution is exactly $A_n+S_n=E_n$. Inductively, $\widehat C(A,S)=\widehat C(\widehat x,\widehat y)$ as formal series. Mapping by $\Phi$ gives
+\[
+\BCH(\Phi A,\Phi S)=\BCH(x,y),\quad \Phi A\in\m[[x,y]],\quad \Phi S\in\h[[x,y]].
+\]
+The analytic map $(u,v)\mapsto\BCH(u,v)$ from $\m\times\h$ into $\g$ has differential $(a,c)\mapsto a+c$ at zero, an isomorphism by the direct sum. The analytic inverse function theorem yields a unique local analytic factorization $\exp(x)\exp(y)=\exp(u)\exp(v)$ with $u\in\m,v\in\h$. Its Taylor coefficients are unique by the same degree induction in $\g$. Therefore its first component has Taylor series $\Phi A=\sum F_n$. This is precisely $x\star y$ by the definition of the transversal product. The analytic Taylor series converges locally. Since the recursion involves only $b,T$, any realization producing the same operations produces the same coefficients.
+\end{proof}
+\section{Cubic expansion and checks}
+The initial components of the ordinary BCH series are $C_1=x+y$, $C_2=[x,y]/2$ and $C_3=[x-y,[x,y]]/12$. In the factorization, $u_1=x+y$, $v_1=0$, $u_2=P[x,y]/2$, $v_2=R[x,y]/2$. At degree three the only nonlinear correction is $[u_1,v_2]/2$. Thus
+\[
+u_3=\tfrac1{12}P[x-y,[x,y]]-\tfrac14P[x+y,R[x,y]].
+\]
+Since $R[x,y]=[x,y]-b(x,y)$, antisymmetry yields
+\begin{align*}
+x\star y={}&x+y+\tfrac12 b(x,y)\\
+&+\tfrac16 T(x,y,x)+\tfrac13 T(x,y,y)\\
+&+\tfrac14 b(x+y,b(x,y))+O(4).
+\end{align*}
+Here $O(4)$ denotes terms of total degree at least four. When $H$ is trivial, $b(x,y)=[x,y]$ and $T(x,y,z)=[[x,y],z]$. The cubic expression reduces to $(-T(x,y,x)+T(x,y,y))/12$, the usual Lie BCH term. When $b=0$, the formula reduces to the corresponding Lie triple system expression. If $b=T=0$, the recursion gives addition, as required.
+\section{Scope and related work}
+The general theory of local analytic Bol loops and their enveloping Lie structures is established in the literature. The contribution presented here is the explicit exterior-space implementation of homogeneous BCH factorization. Formal exponential factorization has prior literature \cite{bhl}; a general nonassociative BCH formula in primitive operations is also known \cite{mostovoy}. These are relevant comparisons, not claims that their results are identical to this construction.
+
+The question attributed to Akivis and Goldberg (Loops '99) is phrased as determining the Campbell--Hausdorff series for analytic Bol loops \cite{wiki}. The present result supplies a recursion in the specified canonical coordinates; it does not establish that this is the exact notion of series intended in the original conference question, nor that the recursion is historically new. No claim of a first resolution is made. The representation theorem is used as a standard input, rather than proved independently here. The Lean supplement only addresses the elementary projection identities; it does not certify the Dynkin identity, Lie representation, analytic inverse function theorem, or the full reconstruction theorem.
+\begin{thebibliography}{9}
+\bibitem{nagy} P. T. Nagy and K. Strambach, \emph{Loops in Group Theory and Lie Theory}, de Gruyter, 2002.
+\bibitem{bhl} K. Barron, Y.-Z. Huang and J. Lepowsky, \emph{Factorization of formal exponentials and uniformization}, arXiv:math/9908151.
+\bibitem{mostovoy} J. Mostovoy, J. M. Pérez-Izquierdo and I. P. Shestakov, \emph{A non-associative Baker--Campbell--Hausdorff formula}, Proc. Amer. Math. Soc., DOI: \href{https://doi.org/10.1090/PROC/13684}{10.1090/PROC/13684}; arXiv:1605.00953.
+\bibitem{wiki} Wikipedia contributors, \emph{List of problems in loop theory and quasigroup theory}, entry on Campbell--Hausdorff series for analytic Bol loops. \url{https://en.wikipedia.org/wiki/List_of_problems_in_loop_theory_and_quasigroup_theory}.
+\end{thebibliography}
+\end{document}
