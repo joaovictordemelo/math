@@ -1,0 +1,179 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{booktabs}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Quadratic rigidity of finite Moufang loops}
+\fancyhead[R]{\small Preprint}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{14pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Lh}{\widetilde L}
+\newcommand{\Rh}{\widetilde R}
+\newcommand{\eps}{\varepsilon}
+\title{\bfseries Quadratic Rigidity of Finite Moufang Loops\\[3pt]\large via Translation Operator Stability}
+\author{João Víctor de Mello}
+\date{28 November 2026 --- preliminary preprint}
+\begin{document}
+\maketitle
+\begin{abstract}
+A class of finite quasigroups is quadratic if a universal positive fraction of disagreement between two multiplication tables is necessary for nonisomorphism. We prove that the class of finite Moufang loops is quadratic: two Moufang loops on a common set of cardinality $n$ are isomorphic whenever their multiplication tables disagree in fewer than $n^2/28$ entries. The proof uses the middle Moufang identity to reconstruct translations of products, the bi-invariant Hamming metric on permutations, and an averaging argument over all factorizations of each element. These ingredients yield a uniformly close matching of translation pairs and force that matching to preserve multiplication. No associativity, restriction on the order, or auxiliary structural hypothesis is needed. The bound addresses the Moufang part of the quadraticity question attributed to Ale\v{s} Dr\'apal. An accompanying Lean 4 source gives a proposed formalization; it has not yet been compiler-checked. Publication priority and independent review remain pending.
+\end{abstract}
+\noindent\textbf{2020 MSC:} 20N05 (primary), 05B15 (secondary).\\
+\textbf{Keywords:} Moufang loop, Hamming distance, Latin square, quadraticity, stability.
+
+\section{Introduction}
+Let $(Q,*)$ and $(Q,\circ)$ be quasigroups on a common finite set of order $n$. The distance between their multiplication tables is
+\[
+\D(*,\circ)=\#\{(a,b)\in Q^2:a*b\ne a\circ b\}.
+\]
+A class of finite quasigroups is called \emph{quadratic} if there is an absolute $\alpha>0$ such that $\D(*,\circ)<\alpha n^2$ implies isomorphism for any two members of that class. The question whether the class of finite Moufang loops is quadratic is attributed to Dr\'apal at Loops '99 in the online compilation \cite{problems}. It is distinct from the stronger quarter-table distance conjecture for Moufang $2$-loops in Dr\'apal and Vojt\v{e}chovsk\'y \cite[Conjecture 11.1]{DV}. We establish the following explicit bound.
+\begin{theorem}[Quadratic rigidity]\label{thm:main}
+Let $(Q,*)$ and $(Q,\circ)$ be finite Moufang loops on a common set $Q$ of order $n$. If
+\begin{equation}\label{eq:threshold}
+28\D(*,\circ)< n^2,
+\end{equation}
+then there exists a bijection $f:Q\to Q$ such that
+\[
+f(a*b)=f(a)\circ f(b)\quad\text{for every }a,b\in Q.
+\]
+In particular the two loops are isomorphic, and the class of finite Moufang loops is quadratic with constant $1/28$.
+\end{theorem}
+The proof proceeds directly from the defining identities. Its central observation is that the left and right translations of a product can be expressed as four-factor words in the translations of its two factors. This makes the reconstruction Lipschitz in Hamming distance, even though the multiplication need not be associative.
+
+\section{Translation operators and the Hamming metric}
+A loop is a quasigroup with a two-sided identity. In particular its left and right translations are bijections. For the first loop write $ab=a*b$ and set
+\[
+L_a(x)=ax,\qquad R_a(x)=xa.
+\]
+For the second loop use $\Lh_a(x)=a\circ x$ and $\Rh_a(x)=x\circ a$. We allow the identities of the two loops to be different elements of the common underlying set. Products of permutations act from right to left.
+
+For permutations $S,T\in\Sym(Q)$, let
+\[
+d(S,T)=n^{-1}\#\{x\in Q:S(x)\ne T(x)\}.
+\]
+Because permutations preserve equality and permute the domain, this metric is invariant under composition on either side. It is also invariant under simultaneous inversion: composing $S^{-1},T^{-1}$ on the left by $S$ and on the right by $T$ gives the same distance as between $T,S$. The triangle inequality follows from inclusion of disagreement sets. Thus for all permutations $S_i,T_i$,
+\begin{equation}\label{eq:word}
+d(S_1\cdots S_k,T_1\cdots T_k)\le \sum_{i=1}^k d(S_i,T_i).
+\end{equation}
+
+\begin{lemma}[Separation]\label{lem:sep}
+If $a\ne b$ in a loop, then $d(L_a,L_b)=d(R_a,R_b)=1$. The same holds for the second loop.
+\end{lemma}
+\begin{proof}
+For every $x$, right cancellation gives $ax\ne bx$ if $a\ne b$. Left cancellation gives $xa\ne xb$. Hence both pairs of translations disagree at all $n$ inputs.
+\end{proof}
+Define the distance between translation pairs, including pairs in different loops, by
+\[
+\Delta(a,\widetilde b)=d(L_a,\Lh_b)+d(R_a,\Rh_b).
+\]
+We also use the same sum of permutation distances for pairs in a single loop. By Lemma~\ref{lem:sep}, distinct elements in a single loop have pair distance exactly $2$.
+
+\section{Reconstruction identities}
+The middle Moufang identity is
+\begin{equation}\label{eq:middle}
+(ab)(za)=a((bz)a).
+\end{equation}
+Substituting the loop identity for $z$ shows flexibility, $(ab)a=a(ba)$. Using~\eqref{eq:middle} with $b,z,a$ in place of $a,b,z$, then flexibility, gives
+\begin{equation}\label{eq:middle2}
+(bz)(ab)=b((za)b)=(b(za))b.
+\end{equation}
+\begin{lemma}[Translation reconstruction]\label{lem:recon}
+In any Moufang loop,
+\begin{equation}\label{eq:recon}
+L_{ab}=L_aR_aL_bR_a^{-1},\qquad
+R_{ab}=R_bL_bR_aL_b^{-1}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Equation~\eqref{eq:middle} says $L_{ab}R_a(z)=L_aR_aL_b(z)$ for every $z$. Compose on the right with $R_a^{-1}$. Equation~\eqref{eq:middle2} says $R_{ab}L_b(z)=R_bL_bR_a(z)$; compose with $L_b^{-1}$. Both conclusions follow since translations are permutations.
+\end{proof}
+
+For arbitrary $a,b,c,d\in Q$, put
+\[
+\ell(a,c)=d(L_a,\Lh_c),\qquad r(a,c)=d(R_a,\Rh_c).
+\]
+\begin{lemma}[Product stability]\label{lem:prod}
+For any $a,b,c,d\in Q$,
+\begin{equation}\label{eq:prod}
+\begin{split}
+\Delta(ab,\widetilde{c\circ d})\le{}&\ell(a,c)+3r(a,c)\\
+&+3\ell(b,d)+r(b,d).
+\end{split}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Apply~\eqref{eq:word} to the first identity of~\eqref{eq:recon} in both loops, using invariance under inversion. This gives the bound $\ell(a,c)+2r(a,c)+\ell(b,d)$ for the left translations. Apply it to the second identity to obtain $r(b,d)+2\ell(b,d)+r(a,c)$ for the right translations. Adding gives~\eqref{eq:prod}.
+\end{proof}
+
+\section{Averaging and the construction of the isomorphism}
+Let $\eps=\D(*,\circ)/n^2$, and abbreviate $\ell(a)=\ell(a,a)$ and $r(a)=r(a,a)$. Counting the disagreements by rows and by columns yields
+\begin{equation}\label{eq:mean}
+\frac1n\sum_{a\in Q}\ell(a)=\frac1n\sum_{a\in Q}r(a)=\eps.
+\end{equation}
+\begin{lemma}[Uniform matching]\label{lem:match}
+For every $x\in Q$ there exists $y\in Q$ with $\Delta(x,\widetilde y)\le 8\eps$.
+\end{lemma}
+\begin{proof}
+Fix $x$ and, for each $a\in Q$, write $b_x(a)=L_a^{-1}(x)$, so that $ab_x(a)=x$. The map $b_x$ is a bijection: for a fixed $b$, the unique $a$ with $ab=x$ is $R_b^{-1}(x)$. Consider
+\[
+W_x(a)=\ell(a)+3r(a)+3\ell(b_x(a))+r(b_x(a)).
+\]
+By~\eqref{eq:mean} and bijectivity of $b_x$,
+\[
+\frac1n\sum_{a\in Q}W_x(a)=8\eps.
+\]
+Some $a$ therefore satisfies $W_x(a)\le 8\eps$. Set $b=b_x(a)$ and $y=a\circ b$. Lemma~\ref{lem:prod}, applied to the common labels $a,b$ in the two loops, gives $\Delta(x,\widetilde y)\le W_x(a)\le 8\eps$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+By~\eqref{eq:threshold}, $\eps<1/28$. Lemma~\ref{lem:match} supplies for each $x$ an element $f(x)$ with
+\begin{equation}\label{eq:f}
+\Delta(x,\widetilde{f(x)})\le 8\eps.
+\end{equation}
+This element is unique: two such elements would have translation-pair distance at most $16\eps<2$, contrary to separation unless they agree. If $f(x)=f(y)$, the same triangle inequality, now in the first loop, shows that the distance between the pairs of $x$ and $y$ is at most $16\eps<2$, and hence $x=y$. Finiteness makes the injection $f$ a bijection.
+
+For every $x$ set $E_L(x)=\ell(x,f(x))$, $E_R(x)=r(x,f(x))$. Equation~\eqref{eq:f} gives $E_L(x)+E_R(x)\le 8\eps$. For arbitrary $a,b\in Q$, Lemma~\ref{lem:prod} gives
+\begin{align*}
+\Delta(ab,\widetilde{f(a)\circ f(b)})
+&\le E_L(a)+3E_R(a)+3E_L(b)+E_R(b)\\
+&\le 3\bigl(E_L(a)+E_R(a)+E_L(b)+E_R(b)\bigr)\\
+&\le 48\eps.
+\end{align*}
+Applying~\eqref{eq:f} also to $ab$, the distance between the translation pairs in the second loop corresponding to $f(ab)$ and $f(a)\circ f(b)$ is at most $8\eps+48\eps=56\eps<2$. Separation forces
+\[
+f(ab)=f(a)\circ f(b).
+\]
+A bijective multiplication-preserving map is a loop isomorphism: the image of the first identity acts as a two-sided identity on every element of the second loop by surjectivity. Thus it is the second identity, and the divisions are also preserved by uniqueness of their defining equations.
+\end{proof}
+
+\section{Consequences and scope}
+\begin{corollary}[Distance lower bound]
+For any nonisomorphic finite Moufang loops of order $n$, any identification of their underlying sets gives multiplication tables that differ in at least $\lceil n^2/28\rceil$ entries.
+\end{corollary}
+\begin{proof}
+Take the contrapositive of Theorem~\ref{thm:main} and use that the distance is integral. The theorem applies after any relabelling.
+\end{proof}
+\begin{remark}[Constructive recovery]
+The proof describes a direct algorithm on labelled tables. Compute the disagreement count of every row and column. For each $x$, scan its $n$ factorizations $x=ab$, select one minimizing $W_x(a)$, and return $f(x)=a\circ b$. With precomputed left-division tables and constant-time table lookup, computing all row and column discrepancies, all left divisions, and all minimizing factorizations costs $O(n^2)$ operations. The threshold ensures that the output is an isomorphism; checking it directly also costs $O(n^2)$ operations. No claim is made that the algorithm succeeds outside the threshold.
+\end{remark}
+The argument applies uniformly to finite Moufang loops, including nonassociative ones. It does not settle the optimal distance constant, the quarter-table conjecture for Moufang $2$-loops, or the corresponding question for arbitrary Bol loops: the reconstruction uses both middle-Moufang translation identities. A literature search did not locate an earlier proof of the precise quadraticity statement, but that search is not a proof of priority. The manuscript is intended for independent mathematical review before a novelty claim is made.
+
+\section{Formalization and reproducibility}
+The accompanying file \texttt{MoufangRigidity.lean} uses a self-contained definition of a Moufang loop, with bijective left and right translations, a two-sided identity and~\eqref{eq:middle}. Flexibility is proved, not assumed separately. To avoid real division, the source uses $n$ times the unnormalized Hamming distance for permutations, so the separation distance for a translation pair is $2n^2$. The main hypothesis is exactly $28\D<n^2$. The statement \texttt{moufang\_quadraticity\_unital} additionally includes identity preservation. A build workflow and instructions are provided; no Lean compiler was available when the source was prepared, so it is a proposed formal proof and not yet a certified one.
+
+\begin{thebibliography}{9}
+\bibitem{DV} A. Dr\'apal and P. Vojt\v{e}chovsk\'y, Moufang loops that share associator and three quarters of their multiplication tables, \emph{Rocky Mountain J. Math.} \textbf{36} (2006), no. 2, 425--455. \href{https://arxiv.org/abs/math/0701710}{arXiv:math/0701710}.
+\bibitem{problems} Wikipedia contributors, \emph{List of problems in loop theory and quasigroup theory}, section ``Are two Bol loops with similar multiplication tables isomorphic?'', attributing the quadraticity question to Ale\v{s} Dr\'apal, Loops '99. \href{https://en.wikipedia.org/wiki/List_of_problems_in_loop_theory_and_quasigroup_theory}{Online compilation}, consulted 28 November 2026.
+\end{thebibliography}
+\end{document}

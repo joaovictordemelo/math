@@ -1,0 +1,17 @@
+MoufangRigidity.lean:89:8: warning: automatically included section variable(s) unused in theorem '_private.MoufangRigidity.0.MoufangRigidity.bit_comm':
+  [Fintype α]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype α] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+MoufangRigidity.lean:94:8: warning: automatically included section variable(s) unused in theorem '_private.MoufangRigidity.0.MoufangRigidity.bit_triangle':
+  [Fintype α]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype α] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+MoufangRigidity.lean:212:8: warning: automatically included section variable(s) unused in theorem '_private.MoufangRigidity.0.MoufangRigidity.exists_le_of_sum_le':
+  [DecidableEq α]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq α] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+'MoufangRigidity.moufang_quadraticity_unital' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean (version 4.19.0, x86_64-apple-darwin22.6.0, commit 6caaee842e94, Release)
