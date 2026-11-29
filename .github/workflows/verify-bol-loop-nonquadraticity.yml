@@ -1,0 +1,20 @@
+name: Verify Bol loop nonquadraticity examples
+on:
+  push:
+    paths:
+      - 'preprints/Nonquadraticity-of-Finite-Bol-Loops-via-Sparse-Translation-Perturbations-November-29-2026/**'
+      - '.github/workflows/verify-bol-loop-nonquadraticity.yml'
+  pull_request:
+    paths:
+      - 'preprints/Nonquadraticity-of-Finite-Bol-Loops-via-Sparse-Translation-Perturbations-November-29-2026/**'
+      - '.github/workflows/verify-bol-loop-nonquadraticity.yml'
+  workflow_dispatch:
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 preprints/Nonquadraticity-of-Finite-Bol-Loops-via-Sparse-Translation-Perturbations-November-29-2026/verify.py

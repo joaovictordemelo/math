@@ -1,0 +1,5 @@
+m=2, order=8, distance=8: PASS
+m=3, order=16, distance=16: PASS
+m=4, order=32, distance=32: PASS
+m=5, order=64, distance=64: PASS
+m=6, order=128, distance=128: PASS

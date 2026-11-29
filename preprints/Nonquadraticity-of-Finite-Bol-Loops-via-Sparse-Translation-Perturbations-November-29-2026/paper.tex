@@ -1,0 +1,50 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Nonquadraticity of Finite Bol Loops via Sparse Translation Perturbations}
+\author{Jo\~ao V\'ictor de Mello\\\small Preliminary manuscript; priority unverified}
+\date{29 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every $m\ge2$ we construct nonisomorphic left Bol loops of order $n=2^{m+1}$ whose labelled multiplication tables differ in exactly $n$ entries. Their normalized Hamming distance tends to zero. This gives a negative answer to the quadraticity question for finite Bol loops; publication priority remains unverified.
+\end{abstract}
+\section{Statement}
+A class of finite loops is quadratic if there is an absolute $\alpha>0$ such that two members on a common set of order $n$ with fewer than $\alpha n^2$ table disagreements must be isomorphic. The Bol loop quadraticity question is attributed to Ale\v{s} Dr\'apal (1999) in the online problem list \cite{wiki}. Related Bol loop constructions appear in \cite{voj,kiechle}. Our approach is inspired by the companion preliminary manuscript on Moufang loop translation stability \cite{companion}.
+\begin{theorem}
+For each integer $m\ge2$ there exist nonisomorphic finite left Bol loops $G_m,B_m$ of order $n=2^{m+1}$ with labelled table distance $D(G_m,B_m)=n$. In particular neither the class of finite left Bol loops nor the class of finite right Bol loops is quadratic.
+\end{theorem}
+\begin{proof}
+Let $V=\mathbb F_2^m$, $Q=V\times\mathbb F_2$, and let $a=e_1$ and $\lambda(y)=y_2$. Set $h(x,y)=\mathbf 1_{x=a}\lambda(y)$. On $Q$ define
+\[
+(x,s)\circ(y,t)=(x+y,s+t),\qquad
+(x,s)*(y,t)=(x+y,s+t+h(x,y)).
+\]
+The first operation gives the elementary abelian group $G_m$. For the second operation, $h(0,y)=h(x,0)=0$ ensures that $(0,0)$ is the identity. In either division equation the first coordinate of the unknown is uniquely determined by addition in $V$ and its second coordinate is then uniquely determined by addition in $\mathbb F_2$. Thus $B_m=(Q,*)$ is a loop.
+
+Write $A=(x,r)$, $B=(y,s)$ and $C=(z,t)$. Both sides of the left Bol identity $A*(B*(A*C))=(A*(B*A))*C$ have first coordinate $y+z$. Their respective second coordinates are
+\begin{align*}
+&s+t+h(x,z)+h(y,x+z)+h(x,x+y+z),\\
+&s+t+h(y,x)+h(x,x+y)+h(y,z).
+\end{align*}
+Because $h$ is linear in its second variable, expanding the first expression produces the second expression plus $2h(x,z)=0$. Hence the Bol identity holds universally.
+
+For $A=(e_1,0)$ and $B=(e_2,0)$, the products $A*B$ and $B*A$ have second coordinates 1 and 0 respectively. Thus $B_m$ is noncommutative, whereas $G_m$ is commutative, so they cannot be isomorphic. Also $h(x,x)=0$ for every $x$, giving exponent two; noncommutativity therefore excludes associativity.
+
+The operations differ exactly when $x=e_1$ and $y_2=1$, independently of $s,t$. Thus
+\[
+D(G_m,B_m)=1\cdot 2^{m-1}\cdot2\cdot2=2^{m+1}=n.
+\]
+For any $\alpha>0$ choose $m$ with $n>1/\alpha$. Then $D=n<\alpha n^2$ despite nonisomorphism. This disproves quadraticity. Taking opposite operations gives right Bol loops and preserves both the distance and nonisomorphism.
+\end{proof}
+\section{Scope and reproducibility}
+The accompanying Python script checks the identity, Latin property, left Bol law, exponent two, noncommutativity, nonassociativity and exact distance at selected finite orders. The proof itself does not depend on these computations. The literature on Bol extensions is substantial, and the novelty of the particular asymptotic distance conclusion has not been established independently. No Lean certification or peer review is claimed.
+\begin{thebibliography}{9}
+\bibitem{wiki} Wikipedia contributors, List of problems in loop theory and quasigroup theory. \url{https://en.wikipedia.org/wiki/List_of_problems_in_loop_theory_and_quasigroup_theory}.
+\bibitem{voj} P. Vojt\v{e}chovsk\'y, A class of Bol loops with a subgroup of index two. \url{https://dml.cz/handle/10338.dmlcz/119465}.
+\bibitem{kiechle} H. Kiechle, Relatives of K-loops: Theory and examples. \url{https://www.kurims.kyoto-u.ac.jp/EMIS/journals/CMUC/pdf/cmuc0002/kiechle.pdf}.
+\bibitem{companion} J. V. de Mello, Quadratic Rigidity of Finite Moufang Loops via Translation Operator Stability, preliminary manuscript, 28 November 2026.
+\end{thebibliography}
+\end{document}
