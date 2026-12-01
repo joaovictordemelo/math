@@ -1,0 +1,4 @@
+L(B): 15 edges; 6 cycles; 12 certificate edges; 9 reversals; 0 satisfying sign assignments; 0/5040 valid orders
+H: 12 edges; 6 cycles; 12 certificate edges; 11 reversals; 0 satisfying sign assignments; 0/5040 valid orders
+G: 12 vertices, 20 edges, maximum degree 4; H is induced and B is a subgraph.
+All exact checks passed. Planarity and the hereditary argument are proved in the note.

@@ -1,0 +1,132 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,tikz,microtype}
+\usepackage[hidelinks]{hyperref}
+\usetikzlibrary{positioning}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\sgnedge}{s}
+\title{A six-cycle parity obstruction for the\\degree-four line-graph conjecture}
+\author{Research note}
+\date{1 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give direct parity certificates refuting both assertions of Conjecture~1 in Akbar, Akrobotu and Brewer (2021). An edge contained in three triangles obstructs a 3-semi-transitive orientation of the line graph; the triangular three-page book therefore refutes the first assertion. A bridge construction gives a connected, planar, non-word-representable graph of maximum degree four whose line graph is not word-representable, refuting the second assertion. The triangular book obstruction already appears at the word-representability level in Mozhui and Krishna (2026, Lemma~10). No priority claim is made.
+\end{abstract}
+
+\section{Definitions and the conjecture}
+All graphs are finite and simple. The line graph $L(G)$ has vertex set $E(G)$, with adjacency given by incidence in $G$. A 3-semi-transitive orientation is an acyclic orientation in which a directed path $a\to b\to c\to d$ together with $a\to d$ requires both $a\to c$ and $b\to d$ to be present \cite[p.~3]{akbar}. A word-representable graph is one admitting a word on its vertices in which two distinct letters alternate exactly when adjacent. By \cite{halldorsson}, word-representability is equivalent to semi-transitive orientability, and in particular implies 3-semi-transitive orientability. Both orientation properties are hereditary for induced subgraphs, by restricting the orientation.
+
+The two assertions of \cite[Conjecture~1, p.~9]{akbar} (also indexed as MathDB problem~351536 \cite{mathdb}) are that
+\begin{enumerate}
+\item $\Delta(G)\leq 4$ implies that $L(G)$ is 3-semi-transitively orientable;
+\item a planar non-word-representable graph $G$ with $\Delta(G)\leq 4$ has a word-representable line graph.
+\end{enumerate}
+We refute each assertion separately, including the connected case of the second.
+
+\section{The parity lemma}
+For an oriented edge $xy$, put $s(x,y)=1$ when $x\to y$ and $s(x,y)=-1$ otherwise. Thus $s(y,x)=-s(x,y)$.
+\begin{lemma}\label{lem:parity}
+In a 3-semi-transitive orientation, every four-cycle $(a,b,c,d,a)$ whose four vertices do not induce a clique satisfies
+\begin{equation}\label{eq:parity}
+s(a,b)s(b,c)s(c,d)s(d,a)=1.
+\end{equation}
+\end{lemma}
+\begin{proof}
+If the product were $-1$, one or three edges would oppose the cyclic traversal. Reversing the traversal if necessary and choosing its starting point gives three successive forward edges and a backward closing edge. These form a directed path of length three and a shortcut from its first to its last vertex. Since the four vertices are not a clique, at least one required chord is missing, contradicting 3-semi-transitivity.
+\end{proof}
+
+\section{An edge contained in three triangles}
+\begin{theorem}\label{thm:book}
+If $G$ contains an edge $uv$ with at least three distinct common neighbors, then $L(G)$ is not 3-semi-transitively orientable.
+\end{theorem}
+\begin{proof}
+Select common neighbors $w_1,w_2,w_3$ and label seven vertices of the line graph as follows:
+\[e=uv,\qquad A_i=uw_i,\qquad B_i=vw_i\quad(1\le i\le 3).\]
+In the subgraph induced by these vertices, the $A_i$ form a triangle, the $B_i$ form a triangle, and $e$ is adjacent to every other vertex. The only edges between the two triangles are $A_iB_i$. Indeed, adjacency of two selected edges depends only on whether they share an endpoint, not on any additional edges in $G$.
+For each ordered pair $i\ne j$, the cycle $(e,A_i,A_j,B_j,e)$ is noncomplete because $A_iB_j$ is absent. Lemma~\ref{lem:parity} gives six equations
+\[
+s(e,A_i)s(A_i,A_j)s(A_j,B_j)s(B_j,e)=1.
+\]
+Multiply over all $i\ne j$. The factors of the first, third and fourth types occur twice each and cancel. Antisymmetry now gives the contradiction
+\[
+1=\prod_{i\ne j}s(A_i,A_j)
+=\prod_{1\le i<j\le 3}s(A_i,A_j)s(A_j,A_i)=(-1)^3=-1.
+\]
+\end{proof}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[scale=.83, every node/.style={circle,draw,fill=white,inner sep=1.6pt,minimum size=6mm,font=\small}]
+\node (u) at (-2,0) {$u$}; \node (v) at (2,0) {$v$};
+\foreach \i in {1,2,3} {\node (w\i) at (0,\i*.9) {$w_\i$}; \draw (u)--(w\i)--(v);}
+\draw (u)--(v);
+\begin{scope}[xshift=7.1cm,yshift=1.3cm]
+\node (e) at (0,0) {$e$};
+\foreach \i/\y in {1/1.5,2/0,3/-1.5} {\node (a\i) at (-1.9,\y) {$A_\i$}; \node (b\i) at (1.9,\y) {$B_\i$};}
+\draw (a1)--(a2)--(a3) (b1)--(b2)--(b3);
+\draw (a1) to[bend right=40] (a3); \draw (b1) to[bend left=40] (b3);
+\foreach \i in {1,2,3} {\draw (e)--(a\i) (e)--(b\i);}
+\draw (a1)--(b1) (a3)--(b3); \draw (a2) to[bend left=22] (b2);
+\end{scope}
+\end{tikzpicture}
+\caption{The triangular book $B=K_2\vee\overline{K_3}$ (left) and its line graph (right). Crossings in the right schematic are not vertices.}
+\end{figure}
+
+The three-page triangular book $B=K_2\vee\overline{K_3}$ is planar, has five vertices, seven edges and maximum degree four. Theorem~\ref{thm:book} refutes assertion 1. The same graph was previously shown to have a non-word-representable line graph by Mozhui and Krishna \cite[Lemma~10, Fig.~9]{mozhui}; our proof directly establishes the local orientation obstruction rather than appealing to a classification or an equivalence for seven-vertex graphs.
+
+\section{A connected counterexample to assertion 2}
+Let $H$ have vertex set $\{0,1,2,3,4,5,6\}$ and edge set
+\[
+E(H)=\{03,04,06,13,15,16,24,25,26,34,35,45\},
+\]
+where $ij$ denotes the unordered edge with endpoints $i,j$.
+Vertices $3,4,5$ form a triangle; attach vertices $0,1,2$ to its sides $34,35,45$, respectively. This has outer face with boundary $3,0,4,2,5,1,3$. Place vertex $6$ in that face and connect it to $0,1,2$ by three disjoint arcs except at $6$. This proves planarity. The degrees of $0,1,2,6$ are three and those of $3,4,5$ are four.
+
+\begin{theorem}\label{thm:H}
+$H$ is not 3-semi-transitively orientable, and hence not word-representable.
+\end{theorem}
+\begin{proof}
+The following six cycles are noncomplete. The final column counts traversals against the reference direction from the smaller label to the larger label.
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+Cycle (closed at first vertex)&Missing chord&Reverse traversals\\
+\midrule
+$(0,3,1,6)$&$01$&2\\
+$(0,3,5,4)$&$05$&2\\
+$(0,4,2,6)$&$02$&2\\
+$(1,3,4,5)$&$14$&1\\
+$(1,5,2,6)$&$12$&2\\
+$(2,4,3,5)$&$23$&2\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each of the twelve edges occurs twice in the table. Write $x_{ij}=s(i,j)$ for $i<j$. Multiplying the six equations required by Lemma~\ref{lem:parity} yields
+\[
+1=(-1)^{11}\prod_{ij\in E(H),\ i<j}x_{ij}^{2}=-1,
+\]
+a contradiction.
+\end{proof}
+
+\begin{theorem}\label{thm:bridge}
+There exists a connected planar graph $G_*$ of maximum degree four such that neither $G_*$ nor $L(G_*)$ is word-representable.
+\end{theorem}
+\begin{proof}
+Take disjoint copies of $H$ and $B$ and add one bridge from vertex $0$ of $H$ to $w_1$ of $B$. The two endpoint degrees rise from three to four and from two to three, respectively. All other degrees are unchanged. The result has twelve vertices and twenty edges, is connected, and is planar: choose planar embeddings with the respective bridge endpoints on the outer face and join them without crossings. $H$ remains an induced subgraph of $G_*$, so Theorem~\ref{thm:H} and heredity imply $G_*$ is not word-representable. The seven selected book edges still induce $L(B)$ in $L(G_*)$. By Theorem~\ref{thm:book}, this induced subgraph is not 3-semi-transitively orientable. Thus $L(G_*)$ cannot be word-representable either.
+\end{proof}
+Theorem~\ref{thm:bridge} refutes assertion 2. In particular, neither statement of the conjecture survives even when the underlying graph is connected and planar.
+
+\section{Exact verification and scope}
+The accompanying Python script \texttt{verify.py} checks incidence, missing chords, even edge multiplicities and the odd total reversal counts. It exhausts all $2^{12}$ assignments to each twelve-edge parity certificate and, independently, all $7!$ possible topological orders on each seven-vertex obstruction. No assignment or order satisfies the corresponding requirements. It also checks the degrees and induced subgraphs in the bridge construction. Planarity is justified by the explicit construction above. The proofs do not depend on computation.
+
+This note acknowledges the earlier triangular book result in \cite{mozhui}. The historical originality of the parity certificates and the connected counterexample to the second assertion has not been established. This is a research note for review, not a claim of first discovery.
+
+\begin{thebibliography}{9}
+\bibitem{akbar} M. M. Akbar, P. D. Akrobotu and C. P. Brewer, \emph{On the Existence of Word-representable Line Graphs of Non-word-representable Graphs}, arXiv:2108.02363 (2021), \url{https://arxiv.org/abs/2108.02363}.
+\bibitem{mozhui} K. Mozhui and K. V. Krishna, \emph{Word-Representation of Melon Graphs}, arXiv:2602.14179v1 (15 February 2026), \url{https://arxiv.org/abs/2602.14179v1}.
+\bibitem{halldorsson} M. M. Halld\'orsson, S. Kitaev and A. Pyatkin, \emph{Semi-transitive orientations and word-representable graphs}, Discrete Applied Mathematics \textbf{201} (2016), 164--171.
+\bibitem{mathdb} MathDB, problem 351536, \emph{The degree-four planar line-graph conjecture}, \url{https://mathdb.com/p/351536/the-degree-four-planar-line-graph-conjecture}.
+\end{thebibliography}
+\end{document}
