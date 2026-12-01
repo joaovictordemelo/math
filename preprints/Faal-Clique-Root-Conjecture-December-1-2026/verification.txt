@@ -1,0 +1,6 @@
+NetworkX 3.6.1
+Connected chordal atlas graphs (2–7 vertices): 353
+Eligible graph/connectivity pairs: 285
+Exact factorization and discriminant checks passed: 285
+Sharpness family: ell=1,...,8; exact graph and polynomial checks passed.
+ALL_CHECKS_OK

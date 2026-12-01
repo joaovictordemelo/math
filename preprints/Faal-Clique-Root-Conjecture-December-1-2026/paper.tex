@@ -1,0 +1,123 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=24mm]{geometry}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\usepackage{tikz}
+\definecolor{ink}{HTML}{23364D}
+\hypersetup{pdftitle={Clique-tree factorization and Faal's clique-root conjecture},pdfauthor={João Víctor de Mello}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\cl}{C(G,x)}
+\title{Clique-Tree Factorization and the Sharp\\ Real-Rootedness Threshold for Chordal Graphs}
+\author{João Víctor de Mello}
+\date{December 1, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a direct proof of Conjecture 4.3 of H. T. Faal (2021): the clique polynomial of an $\ell$-connected chordal graph with clique number at most $\ell+2$ has only real roots. The running-intersection property of a clique tree yields an exact polynomial identity. Vertex connectivity restricts its separator sizes, so after removing a power of $1+x$ the remaining polynomial has degree at most two and nonpositive constant term. We derive explicit roots and show that the universal bound $\ell+2$ is sharp for every $\ell\geq 1$. The proof uses classical chordal-graph structure and is independent of computer verification.
+\end{abstract}
+\noindent\textbf{Keywords:} chordal graph, clique polynomial, real-rootedness, clique tree, vertex connectivity.\\
+\textbf{MSC 2020:} 05C31, 05C40, 05C75.
+
+\section{Statement and notation}
+All graphs are finite, simple and undirected. For a graph $G$, let $c_k(G)$ count its $k$-vertex cliques, including $c_0(G)=1$. Its clique polynomial is
+\[
+ C(G,x)=\sum_{k=0}^{\omega(G)} c_k(G)x^k,
+\]
+where $\omega(G)$ is the maximum clique size. We use the usual definition of $\ell$-connectivity: the graph has more than $\ell$ vertices and deletion of any fewer than $\ell$ vertices leaves it connected. A chordal graph has no induced cycle of length at least four.
+
+Faal \cite[Conjecture 4.3]{faal21} proposed the following assertion (also indexed as MathDB problem 352973 \cite{mathdb}).
+\begin{theorem}[Faal's conjecture]\label{thm:main}
+For every integer $\ell\geq1$, every $\ell$-connected chordal graph $G$ with $\omega(G)\leq\ell+2$ has a real-rooted clique polynomial.
+\end{theorem}
+The cases of connected $K_4$-free chordal graphs and 2-connected $K_5$-free chordal graphs were studied previously by Faal \cite{faal19,faal2021}. We use one uniform argument for all $\ell$.
+
+\section{Clique trees and exact factorization}
+By the classical clique-tree theorem \cite{blair}, the maximal cliques $\mathcal M$ of a connected chordal graph form the nodes of a tree $T$ such that, for every vertex $v$ of $G$, the nodes containing $v$ induce a connected subtree.
+\begin{lemma}[Clique-tree identity]\label{lem:identity}
+For such a tree,
+\begin{equation}\label{eq:tree}
+ C(G,x)=\sum_{A\in\mathcal M}(1+x)^{|A|}
+       -\sum_{AB\in E(T)}(1+x)^{|A\cap B|}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Fix a clique $Q$, including the empty clique. It lies in some maximal clique. The nodes containing $Q$ form a connected subtree: for nonempty $Q$ this follows by intersecting the subtrees for its vertices, and for empty $Q$ the subtree is all of $T$. If that subtree has $r$ nodes, it has $r-1$ edges. Expanding each binomial as a sum over subsets, the contribution from $Q$ on the right of \eqref{eq:tree} is $(r-(r-1))x^{|Q|}=x^{|Q|}$. Every subset counted on the right is a clique. Summing proves the identity.
+\end{proof}
+\begin{lemma}[Separator sizes]\label{lem:sep}
+If $G$ satisfies the hypotheses of Theorem \ref{thm:main} and is not complete, then every edge $AB$ of $T$ satisfies
+\[
+ \ell\leq |A\cap B|\leq\ell+1,
+ \qquad \ell+1\leq |A|\leq\ell+2
+ \quad(A\in\mathcal M).
+\]
+\end{lemma}
+\begin{proof}
+Remove the edge $AB$ from $T$. The unions of the cliques in its two components intersect exactly in $A\cap B$: a vertex appearing on both sides must appear along the connecting path, including $A$ and $B$. Each side has a vertex outside the intersection, because distinct maximal cliques are incomparable. No edge of $G$ joins vertices exclusive to opposite sides, since any such edge belongs to a maximal clique. Thus $A\cap B$ is a vertex separator, and has size at least $\ell$. It is a proper subset of each of $A$ and $B$, so its size is at most $\ell+1$. Since $T$ has at least two nodes, every maximal clique is incident to an edge, and its size is at least $\ell+1$. The other bound is the clique-number hypothesis.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:main}]
+If $G=K_r$, then $C(G,x)=(1+x)^r$, which is real-rooted. Otherwise, let $a,b$ count maximal cliques of size $\ell+2,\ell+1$, respectively, and let $c,d$ count clique-tree edges whose intersections have size $\ell+1,\ell$, respectively. These are nonnegative integers with $c+d=a+b-1$. With $y=1+x$, Lemmas \ref{lem:identity} and \ref{lem:sep} give
+\begin{equation}\label{eq:key}
+ \boxed{C(G,x)=y^\ell\big(ay^2+(b-c)y-d\big).}
+\end{equation}
+If $a>0$, the discriminant of the quadratic is $(b-c)^2+4ad\geq0$. Its roots are real. If $a=0$, the remaining factor has degree at most one, and it is not identically zero because $C(G,0)=1$. Translation by $-1$ preserves reality of roots; the factor $y^\ell$ contributes only $x=-1$. This exhausts all cases.
+\end{proof}
+
+\section{Root locations and sharpness}
+For $a>0$ the two roots of the residual factor in \eqref{eq:key} are
+\[
+ x_\pm=-1+\frac{c-b\pm\sqrt{(b-c)^2+4ad}}{2a}.
+\]
+If $d>0$, their shifted counterparts have opposite signs. Since $Q(0)=-d<0$ and $Q(1)=1$ for $Q(y)=ay^2+(b-c)y-d$, the positive root lies in $(0,1)$. Thus one root lies below $-1$ and the other in $(-1,0)$; the multiplicity of $-1$ is exactly $\ell$. For $a=0$, the relation $b-c=d+1$ gives the linear factor $(d+1)y-d$. In all cases the roots of $C(G,x)$ are strictly negative, since its coefficients are nonnegative and its constant coefficient is 1.
+
+\begin{theorem}[Sharpness]\label{thm:sharp}
+For every $\ell\geq1$ there is a chordal graph $H_\ell$ with connectivity $\ell$ and clique number $\ell+3$ whose clique polynomial has nonreal roots.
+\end{theorem}
+\begin{proof}
+Let $H_\ell=K_\ell\vee(K_3\sqcup K_3)$, where $\vee$ denotes graph join. Its two maximal cliques have size $\ell+3$, and intersect in $K_\ell$. The graph is chordal: an induced cycle of length at least four cannot contain a universal vertex and cannot lie in either triangle. Deleting the common clique disconnects it; deleting fewer than $\ell$ vertices leaves a universal vertex. Hence $\kappa(H_\ell)=\ell$.
+By \eqref{eq:tree},
+\[
+ C(H_\ell,x)=(1+x)^\ell\big(2(1+x)^3-1\big).
+\]
+The cubic contributes $x_j=-1+2^{-1/3}\exp(2\pi i j/3)$ for $j=0,1,2$. Exactly two of these are nonreal.
+\end{proof}
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.05]
+\draw[->,gray] (-2.1,0)--(0.2,0) node[right] {$\Re x$};
+\draw[->,gray] (0,-1.05)--(0,1.05) node[above] {$\Im x$};
+\draw[dashed,gray] (-1,0) circle (0.7937);
+\fill[ink] (-1,0) circle (2.5pt) node[below right] {$-1$};
+\fill[ink] (-0.2063,0) circle (2.5pt);
+\fill[red!65!black] (-1.39685,0.68736) circle (2.5pt);
+\fill[red!65!black] (-1.39685,-0.68736) circle (2.5pt);
+\node[anchor=west] at (0.85,0.55) {$\ell$ repeated roots at $-1$};
+\node[anchor=west] at (0.85,0.05) {one additional real root};
+\node[anchor=west,text=red!65!black] at (0.85,-0.45) {two nonreal roots};
+\end{tikzpicture}
+\caption{Roots of the sharpness example, with the three cubic roots on a circle centered at $-1$.}
+\end{figure}
+\begin{corollary}
+For graphs in Theorem \ref{thm:main}, the clique counts are log-concave and unimodal. In fact, writing $r=\omega(G)$, the normalized sequence $c_k(G)/\binom{r}{k}$ is log-concave.
+\end{corollary}
+\begin{proof}
+Apply Newton's inequalities to the real-rooted polynomial with positive coefficients. Its support is the entire range $0\leq k\leq r$, so log-concavity implies unimodality.
+\end{proof}
+
+\section{Relation to earlier work}
+The 2021 conjecture is stated in \cite{faal21}; MathDB lists it as problem 352973. Faal's February 2026 preprint \cite{faal26} claims a stronger bivariate real-stability assertion. That assertion as stated is false: for $G=K_{\ell+1}$ and marked set $B=V(G)$, its bivariate polynomial is $(1+xy)^{\ell+1}$, which vanishes at $x=y=i$, both in the open upper half-plane. The univariate conclusion proved here does not rely on that assertion. The argument is based on classical clique-tree structure. No claim is made that the factorization or its application is the first such proof in the literature; historical priority has not been established. The accompanying finite checks are supplementary, not a premise of the proof or a formal Lean verification.
+
+\begin{thebibliography}{9}
+\bibitem{faal21} H. T. Faal, \emph{Sums of Polynomials and Clique Roots}, arXiv:2112.09744 (2021), Conjecture 4.3. \url{https://arxiv.org/abs/2112.09744}.
+\bibitem{blair} J. R. S. Blair and B. W. Peyton, \emph{An introduction to chordal graphs and clique trees}, in \emph{Graph Theory and Sparse Matrix Computation}, IMA Volumes in Mathematics and its Applications 56, Springer, 1993, pp. 1--29.
+\bibitem{faal19} H. T. Faal, \emph{Clique roots of $K_4$-free chordal graphs}, Electronic Journal of Graph Theory and Applications. \url{https://ijc.or.id/index.php/ejgta/article/view/501}.
+\bibitem{faal2021} H. T. Faal, \emph{Clique polynomials of $2$-connected $K_5$-free chordal graphs}, Journal of Algebra Combinatorics Discrete Structures and Applications (2021). \url{https://jacodesmath.com/index.php/jacodesmath/article/view/141}.
+\bibitem{faal26} H. T. Faal, \emph{A Bivariate $B$-Restricted Clique Polynomial: From Local Neighborhoods to Global Expansion}, arXiv:2602.24151v1 (2026). \url{https://arxiv.org/abs/2602.24151v1}.
+\bibitem{mathdb} MathDB, problem 352973, \emph{Clique-root conjecture for l-connected chordal K(l+3)-free graphs}. \url{https://mathdb.com/p/352973/}.
+\end{thebibliography}
+\end{document}
