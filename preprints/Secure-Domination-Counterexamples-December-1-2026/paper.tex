@@ -1,0 +1,89 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.92in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,tikz}
+\usepackage[hidelinks]{hyperref}
+\usetikzlibrary{arrows.meta}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\oso}{\gamma_{\mathrm{oso}}}
+\newcommand{\iso}{\gamma_{\mathrm{iso}}}
+\title{Strongly connected counterexamples to the\\Manrique--Ebadi--Ebrahimi secure domination conjecture}
+\author{Research note}
+\date{1 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Conjecture 6.4 of Manrique, Ebadi and Ebrahimi (2015) proposes upper bounds of $\lceil 2n/3\rceil$ for two secure out-domination parameters of digraphs of order $n$ and positive minimum semidegree. Three disjoint directed four-cycles refute both bounds, as follows from the cycle formulas in the original paper. We give a strongly connected family $D_t$ on $4t+1$ vertices and prove directly that $\oso(D_t)=\iso(D_t)=3t$. For every $t\ge5$ both inequalities fail. The resulting asymptotic ratio is $3/4$. All proofs are elementary; an accompanying independent exhaustive verifier checks the finite witnesses.
+\end{abstract}
+\section{Definitions and statement}
+All digraphs are finite and loopless, with no multiple arcs. Let $N^-(v)$ and $N^+(v)$ denote the in- and out-neighborhoods of $v$. A set $S$ is out-dominating if each vertex outside $S$ has an in-neighbor in $S$. For $u\in S$ and $v\notin S$ write $S-u+v=(S\setminus\{u\})\cup\{v\}$.
+
+An out-secure out-dominating set (OSODS) is an out-dominating set $S$ such that for each $v\notin S$ there exists $u\in S\cap N^-(v)$ with $S-u+v$ out-dominating. An in-secure out-dominating set (ISODS) is defined by the same exchange property with $u\in S\cap N^+(v)$. Their minimum sizes are $\oso$ and $\iso$, respectively, as in Definitions 1.3 and 1.4 of \cite{original}.
+
+Writing $\delta^0=\min\{\delta^+,\delta^-\}$, Conjecture 6.4 of \cite{original}, indexed as MathDB problem 330096 \cite{mathdb}, asserts that for a digraph $D$ of order $n$,
+\begin{equation}\label{conj}
+\delta^0(D)\ge1\quad\Longrightarrow\quad
+\oso(D),\ \iso(D)\le \left\lceil\frac{2n}{3}\right\rceil.
+\end{equation}
+\section{A twelve-vertex disproof}
+On a directed four-cycle, an out-dominating set cannot omit two adjacent vertices. If two opposite vertices are omitted, swapping the required in-neighbor of either omitted vertex leaves that defender undominated. Swapping its out-neighbor instead leaves the other omitted vertex undominated. Thus either security notion requires at least three vertices. Every three-vertex set is secure in both senses. Both parameters are therefore three (also given by Propositions 2.9 and 5.9 of \cite{original}).
+
+Both parameters are additive over disjoint unions: a vertex can only be dominated or defended in its own component, and exchanges affect no other component. Hence three disjoint directed four-cycles have order 12, minimum semidegree one, and both parameters nine, exceeding $\lceil 24/3\rceil=8$. This already refutes \eqref{conj} as stated. We next show that strong connectivity does not repair the assertion.
+\section{The strongly connected family}
+For $t\ge1$, take disjoint directed four-cycles $C_i$ with arcs $a_i b_i,b_i c_i,c_i d_i,d_i a_i$, for $1\le i\le t$. Add a new vertex $h$ and, for every $i$, exactly the arcs $h a_i$ and $b_i h$. There are no other arcs. The resulting oriented graph $D_t$ has $4t+1$ vertices and $6t$ arcs. Each vertex has positive in- and outdegree, and some have both degrees one. Every cycle can reach $h$ via $b_i$, and $h$ can reach every cycle via $a_i$, so $D_t$ is strongly connected.
+\begin{center}
+\begin{tikzpicture}[>=Latex, every node/.style={circle,draw,minimum size=7mm,inner sep=0pt,font=\small}, scale=0.88]
+\node[fill=black!8] (h) at (0,0) {$h$};
+\foreach \i/\x in {1/-3,2/0,3/3}{
+ \node (a\i) at (\x-0.65,1.45) {$a_{\i}$};
+ \node (b\i) at (\x+0.65,1.45) {$b_{\i}$};
+ \node (c\i) at (\x+0.65,2.85) {$c_{\i}$};
+ \node (d\i) at (\x-0.65,2.85) {$d_{\i}$};
+ \draw[->] (a\i)--(b\i); \draw[->] (b\i)--(c\i); \draw[->] (c\i)--(d\i); \draw[->] (d\i)--(a\i);
+ \draw[->,blue!65!black] (h)--(a\i); \draw[->,blue!65!black] (b\i)--(h);
+}
+\end{tikzpicture}
+
+\small Figure 1. The construction for $t=3$. The blue arcs join the cycle blocks to the hub.
+\end{center}
+\begin{theorem}\label{exact}
+For every integer $t\ge1$, $\oso(D_t)=\iso(D_t)=3t$.
+\end{theorem}
+\begin{proof}
+\textbf{OSODS lower bound.} Let $S$ be an OSODS. Fix a block and suppress its subscript. If $a,c\notin S$, then $c$ must be defended by $b$, its only in-neighbor; the exchange leaves $b$ undominated, since its unique in-neighbor $a$ is absent. Likewise $b,d\notin S$ is impossible, by considering defense of $d$ by $c$. If consecutive vertices are omitted, the second has no selected predecessor except possibly when it is $a$, which has the extra in-neighbor $h$. Thus the only possible omitted pair is $\{d,a\}$. No three vertices can be omitted, since such a triple contains an opposite pair. Each block contains at least two selected vertices.
+
+If a block omits $d_i,a_i$, then $h\in S$ and only $h$ can defend $a_i$. Two such blocks cannot coexist: exchanging $h$ for $a_i$ would leave $a_j$ in the other block undominated. Therefore all blocks contain at least three selected vertices, except possibly one block containing two, in which case $h$ must also be selected. In either case $|S|\ge3t$.
+
+\textbf{ISODS lower bound.} Let $S$ be an ISODS. Consecutive omitted vertices must again form the pair $\{d,a\}$. But this pair is impossible because the only out-neighbor of $d$ is $a$, which is omitted. If $a,c$ are omitted, the only possible defender of $a$ is $b$, and exchanging $b$ for $a$ leaves $c$ undominated. If $b,d$ are omitted, the only possible defender of $d$ is $a$, and exchanging $a$ for $d$ leaves $b$ undominated. These exhaust all omitted pairs. Hence every block contains at least three selected vertices, and $|S|\ge3t$.
+
+\textbf{Common upper bound.} Let $S_0=\bigcup_{i=1}^t\{a_i,b_i,c_i\}$. Its size is $3t$. The omitted vertices are $h$ and the $d_i$. Each $d_i$ is dominated by $c_i$ and $h$ is dominated by all $b_i$. For OSODS, defend $d_i$ by $c_i$; the removed vertex $c_i$ is dominated by $b_i$. Defend $h$ by $b_1$; the removed vertex $b_1$ is dominated by $a_1$. In either exchange all other omitted vertices stay dominated. For ISODS, defend $d_i$ by $a_i$; the removed vertex $a_i$ is dominated by $d_i$ and $h$ stays dominated by the $b_j$. Defend $h$ by $a_1$; the removed vertex $a_1$ is dominated by $h$. All other omitted vertices still receive arcs from selected vertices. Thus $S_0$ is secure in both senses, proving both equalities.
+\end{proof}
+\section{Consequences and verification}
+\begin{corollary}
+Both inequalities in \eqref{conj} fail even for strongly connected oriented graphs. Any universal asymptotic linear upper bound for either parameter on this class must have coefficient at least $3/4$.
+\end{corollary}
+\begin{proof}
+For $t\ge5$, $8t+2\le9t-3$, so $\lceil 2(4t+1)/3\rceil\le3t-1$. By Theorem~\ref{exact} both parameters are $3t$. In particular $D_5$ has order 21 and both parameters 15, whereas the conjectured bound is 14. Finally $3t/(4t+1)\to3/4$.
+\end{proof}
+
+The accompanying \texttt{verify.py} uses exact bit masks to enumerate subsets, test out-domination by closed out-neighborhoods, and check each permitted exchange. It independently confirms the following values; the proof of Theorem~\ref{exact} does not depend on computation.
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Graph & Order & $\oso$ & $\iso$ & Bound\\
+\midrule
+$3C_4$ & 12 & 9 & 9 & 8\\
+$D_1$ & 5 & 3 & 3 & 4\\
+$D_2$ & 9 & 6 & 6 & 6\\
+$D_3$ & 13 & 9 & 9 & 9\\
+$D_4$ & 17 & 12 & 12 & 12\\
+$D_5$ & 21 & 15 & 15 & 14\\
+\bottomrule
+\end{tabular}
+\end{center}
+\paragraph{Priority and scope.} The disconnected disproof is an immediate consequence of the cycle formulas in the original paper; no priority claim is made for it. The strongly connected construction and exact parameter formulas are proved here directly. Historical novelty of this construction has not been independently established. This note concerns only the two parameters in Conjecture 6.4, not the related parameter $\gamma_{\mathrm{so}}$.
+\begin{thebibliography}{9}
+\bibitem{original} M. Manrique, K. Ebadi and M. Ebrahimi, \emph{Secure Domination in Digraphs}, arXiv:1503.04048v1 (2015), Definitions 1.3--1.4, Propositions 2.9 and 5.9, Conjecture 6.4. \url{https://arxiv.org/abs/1503.04048}.
+\bibitem{mathdb} MathDB, problem 330096, \emph{The secure domination conjecture for digraphs with minimum semidegree at least one}. \url{https://mathdb.com/p/330096/the-secure-domination-conjecture-for-digraphs-with-minimum-s}.
+\end{thebibliography}
+\end{document}
