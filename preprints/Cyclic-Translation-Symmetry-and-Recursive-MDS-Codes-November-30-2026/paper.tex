@@ -1,0 +1,161 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,geometry,microtype}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\geometry{margin=29mm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{Q_p}
+\title{Cyclic Translation Symmetry and Explicit Recursive MDS Codes of Orders 14 and 18}
+\author{João Víctor de Mello}
+\date{November 30, 2026\\\small Preprint, version 1.0}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give explicit binary quasigroups of orders 14 and 18 for which the first recursive derivative is again a quasigroup. The construction uses a cyclic translation action on the finite field $\F_p$, together with one fixed point, for $p=13,17$. A finite difference criterion reduces the verification to two permutation tests and a single derivative row. The resulting full recursive codes have parameters $[4,2,3]_{14}$ and $[4,2,3]_{18}$. In conjunction with the established spectrum for the other alphabet sizes, these constructions yield the affirmative existence statement of the Couselo--González--Markov--Nechaev conjecture for all $q\ge2$ except $2$ and $6$. A public report of solutions at both orders predates this note; no priority claim is made. The proofs are self-contained for the two explicit orders and are accompanied by a standalone verifier.
+\end{abstract}
+\noindent\textbf{Keywords:} quasigroup; recursive differentiability; Latin square; MDS code; cyclic symmetry.\\
+\textbf{MSC 2020:} 05B15, 20N05, 94B25.
+
+\section{Introduction}
+Let $Q$ be a finite set of cardinality $q\ge2$. A binary operation $*$ on $Q$ is a quasigroup operation if for each $a,b\in Q$ the equations $a*x=b$ and $y*a=b$ have unique solutions. Equivalently, the multiplication table is a Latin square. Define the first recursive derivative by
+\begin{equation}\label{eq:derivative}
+D(x,y)=y*(x*y).
+\end{equation}
+The operation is recursively $1$-differentiable when both $*$ and $D$ are quasigroup operations. The associated length-four code is
+\begin{equation}\label{eq:code}
+\mathcal C=\{(x,y,x*y,D(x,y)):x,y\in Q\}.
+\end{equation}
+Couselo, González, Markov and Nechaev introduced recursive MDS codes and conjectured existence of a full recursive $[4,2,3]_q$ code for all $q\notin\{2,6\}$, with four exceptional orders left by their constructions \cite{cgm98,klimov}. The case 42 was established by Markov, Nechaev, Skazhenik and Tveritinov \cite{markov}; Klimov established the case 26 \cite{klimov}. The remaining orders identified in Klimov's account are 14 and 18. A 2026 public repository also reports certificates for both of these orders \cite{hunt}. The objective here is to give compact, directly checkable formulas for these two cases, rather than to assert priority or inequivalence to the earlier certificates.
+
+\section{A cyclic extension criterion}
+Let $p$ be an odd prime, $Q_p=\F_p\cup\{\infty\}$, and let $f:\F_p\setminus\{1\}\to\F_p$. All operations on finite symbols below are in $\F_p$. Define
+\begin{equation}\label{eq:operation}
+x*y=\begin{cases}
+ x+f(y-x),& x,y\in\F_p,\ y-x\ne1,\\
+ \infty,& x,y\in\F_p,\ y-x=1,\\
+ x,&x\in\F_p,\ y=\infty,\\
+ y-1,&x=\infty,\ y\in\F_p,\\
+ \infty,&x=y=\infty.
+\end{cases}
+\end{equation}
+For $t\in\F_p$, the bijection $\tau_t$ adds $t$ to finite symbols and fixes $\infty$. Directly from \eqref{eq:operation},
+\begin{equation}\label{eq:equiv}
+\tau_t(x*y)=\tau_t(x)*\tau_t(y),\qquad
+\tau_t(D(x,y))=D(\tau_t x,\tau_t y).
+\end{equation}
+The finite rows are therefore translates of row zero, and the finite columns are translates of column zero.
+
+\begin{lemma}[Permutation criterion]\label{lem:criterion}
+The operation \eqref{eq:operation} is a quasigroup if and only if the maps
+\begin{align}
+ f &: \F_p\setminus\{1\}\longrightarrow\F_p\setminus\{0\},\label{eq:f}\\
+ h(d)=f(d)-d &: \F_p\setminus\{1\}\longrightarrow\F_p\setminus\{-1\}\label{eq:h}
+\end{align}
+are bijections. Assuming these conditions, $D$ is a quasigroup if and only if its row indexed by zero is a permutation of $Q_p$.
+\end{lemma}
+\begin{proof}
+Row zero consists of $f(d)$ for $d\ne1$, the entry $\infty$ at column 1, and the entry 0 at column $\infty$. This yields \eqref{eq:f}. In column zero, set $d=-x$ for a finite row $x$. The finite outputs are $f(d)-d$ when $d\ne1$, with $\infty$ at $x=-1$ and $-1$ at $x=\infty$. This yields \eqref{eq:h}. The row and column indexed by $\infty$ are permutations by definition, and equivariance covers all other rows and columns.
+
+For a fixed $y$, the map $x\mapsto y*(x*y)$ is the composition of right translation by $y$ and left translation by $y$. Both are bijections. Thus every column of $D$ is a permutation. Equivariance reduces the finite rows to row zero. Since $p$ is odd, $-1\ne1$ and
+\[
+D(\infty,y)=y+f(-1)\quad(y\in\F_p),\qquad D(\infty,\infty)=\infty.
+\]
+The infinite row is always a permutation. This completes the equivalence.
+\end{proof}
+
+For clarity, the remaining row test can be expressed using $h$ alone and the table of $f$. Define $g(y)=D(0,y)$. Then
+\begin{equation}\label{eq:g}
+g(y)=\begin{cases}
+ 1,&y=1,\\
+ \infty,&y\in\F_p\setminus\{1\},\ h(y)=1,\\
+ y+f(h(y)),&y\in\F_p\setminus\{1\},\ h(y)\ne1,\\
+ -1,&y=\infty.
+\end{cases}
+\end{equation}
+Under \eqref{eq:h}, exactly one finite input distinct from 1 has $h(y)=1$. Hence the only further condition is that the remaining finite outputs of \eqref{eq:g}, together with 1 and $-1$, are distinct. This criterion uses $O(p)$ entries rather than the full $(p+1)^2$ multiplication table.
+
+\section{Explicit constructions}
+\begin{theorem}\label{thm:main}
+There exist recursively $1$-differentiable quasigroups of orders 14 and 18.
+\end{theorem}
+\begin{proof}
+Use \eqref{eq:operation} with $p=13$ and $p=17$ and the values in Table~\ref{tab:f}. A dash at $d=1$ indicates that $f$ is undefined there. Dashes beyond the end of the smaller field indicate that the residue is not in its chosen representative set.
+\begin{table}[htbp]
+\centering
+\caption{Finite difference data. All entries are least nonnegative residues.}\label{tab:f}
+\begin{tabular}{r rr rr}
+\toprule
+&\multicolumn{2}{c}{$p=13$}&\multicolumn{2}{c}{$p=17$}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+$d$&$f(d)$&$h(d)$&$f(d)$&$h(d)$\\\midrule
+0 & 6 & 6 & 5 & 5 \\
+1 & -- & -- & -- & -- \\
+2 & 12 & 10 & 12 & 10 \\
+3 & 1 & 11 & 16 & 13 \\
+4 & 5 & 1 & 10 & 6 \\
+5 & 10 & 5 & 7 & 2 \\
+6 & 9 & 3 & 6 & 0 \\
+7 & 7 & 0 & 14 & 7 \\
+8 & 3 & 8 & 3 & 12 \\
+9 & 11 & 2 & 13 & 4 \\
+10 & 4 & 7 & 1 & 8 \\
+11 & 2 & 4 & 8 & 14 \\
+12 & 8 & 9 & 4 & 9 \\
+13 & -- & -- & 11 & 15 \\
+14 & -- & -- & 15 & 1 \\
+15 & -- & -- & 9 & 11 \\
+16 & -- & -- & 2 & 3 \\
+\bottomrule
+\end{tabular}
+\end{table}
+For each $p$, the $f$ column contains each residue $1,\ldots,p-1$ exactly once; the $h$ column contains each residue $0,\ldots,p-2$ exactly once. Lemma~\ref{lem:criterion} establishes the quasigroup property.
+
+In column order $0,1,\ldots,p-1,\infty$, evaluation of \eqref{eq:g} yields
+\begin{align*}
+ g_{13}={}&(9,1,6,5,\infty,2,7,0,11,8,4,3,10,12),\\
+ g_{17}={}&(7,1,3,14,10,0,11,4,12,2,13,9,8,5,\infty,6,15,16).
+\end{align*}
+Each list contains every member of $Q_p$ exactly once. Thus $D$ is a quasigroup by Lemma~\ref{lem:criterion}, as desired.
+\end{proof}
+
+\section{From quasigroups to recursive MDS codes}
+\begin{theorem}\label{thm:code}
+If $*$ and $D$ are quasigroup operations on a finite set $Q$ of cardinality $q\ge2$, then \eqref{eq:code} is a full recursive $[4,2,3]_q$ code.
+\end{theorem}
+\begin{proof}
+Write a codeword as $(x,y,z,w)$, where $z=x*y$ and $w=y*z$. We show that any two specified coordinates determine the other two uniquely. The pair $(x,y)$ determines $z,w$ by the recursion. Given $(x,z)$ or $(y,z)$, recover the missing input of $x*y=z$ using the quasigroup property. Given $(x,w)$, recover $y$ uniquely from $D(x,y)=w$. Given $(y,w)$, recover $z$ from $y*z=w$ and then $x$ from $x*y=z$. Finally, given $(z,w)$, recover $y$ from $y*z=w$, then recover $x$ from $x*y=z$. Thus each of the six coordinate projections is a bijection onto $Q^2$.
+
+Distinct words agree in at most one coordinate, so the minimum distance is at least three. There are $q^2$ words; alternatively to the Singleton bound, two words sharing a first coordinate must differ in each other coordinate, so the distance is exactly three. The code has combinatorial dimension two and is full recursive by its definition.
+\end{proof}
+\begin{corollary}
+Full recursive $[4,2,3]_{14}$ and $[4,2,3]_{18}$ codes exist.
+\end{corollary}
+\begin{proof}
+Apply Theorems~\ref{thm:main} and \ref{thm:code}.
+\end{proof}
+In particular, the squares $(x*y)_{x,y}$ and $(D(x,y))_{x,y}$ are orthogonal: the map $(x,y)\mapsto(z,w)$ is a bijection by the last case of the preceding proof.
+
+\begin{corollary}[Existence spectrum]
+For every integer $q\ge2$ with $q\notin\{2,6\}$ there exists a full recursive $[4,2,3]_q$ code.
+\end{corollary}
+\begin{proof}
+The existence theorem of Couselo et al. covers all admissible $q$ outside $\{14,18,26,42\}$, as recorded in \cite{klimov}. The cases 42 and 26 are supplied by \cite{markov} and \cite{klimov}, respectively. The remaining two orders follow from Theorem~\ref{thm:main}. No pair of orthogonal Latin squares exists at orders 2 and 6, so neither can support such a code.
+\end{proof}
+
+\section{Verification and scope}
+The accompanying \texttt{verify.py} constructs the two tables directly from Table~\ref{tab:f}, verifies that the multiplication and derivative tables have permutation rows and columns, and checks every two-coordinate projection of the corresponding codes. It also checks the finite difference criterion and translation equivariance. The verification requires only Python's standard library. The exported CSV files use $p$ as the label for $\infty$. The proof does not rely on the correctness of a search routine or on a solver's assertion of satisfiability.
+
+The present result is an explicit alternative presentation of existence at these two orders. The full spectrum corollary uses the cited existence results for other orders. The public report \cite{hunt} predates this note and contains its own order-14 and order-18 certificates. No assertion is made that the examples here are nonisomorphic, nonisotopic, or historically new relative to those certificates. Classification of such witnesses and existence at higher recursive orders are not addressed.
+
+\begin{thebibliography}{9}
+\bibitem{cgm98} E. Couselo, S. González, V. T. Markov and A. A. Nechaev, \emph{Recursive MDS-codes and recursively differentiable quasigroups}, Diskretnaia Matematika \textbf{10} (1998), no. 2, 3--29.
+\bibitem{markov} V. T. Markov, A. A. Nechaev, S. S. Skazhenik and E. O. Tveritinov, \emph{Pseudogeometries with clusters and an example of a recursive $[4,2,3]_{42}$-code}, Journal of Mathematical Sciences \textbf{163} (2009), 563--571.
+\bibitem{klimov} P. Klimov, \emph{On the construction of recursively differentiable quasigroups and an example of a recursive $[4,2,3]_{26}$-code}, Diskretnaya Matematika \textbf{38} (2026), no. 3, 54--68; \href{https://arxiv.org/abs/2604.01105}{arXiv:2604.01105}.
+\bibitem{hunt} \texttt{taggarttufte/algebra-hunt}, public research repository, order-14 and order-18 certificates in \texttt{verify/W20-q14-q18/}, 2026. \url{https://github.com/taggarttufte/algebra-hunt} (accessed November 30, 2026).
+\end{thebibliography}
+\end{document}
