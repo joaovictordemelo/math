@@ -1,0 +1,224 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,array,microtype}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black,citecolor=blue!50!black]{hyperref}
+\usepackage{xcolor,fancyhdr}
+\pagestyle{fancy}\fancyhf{}\lhead{\small Structural results in loop theory}\rhead{\small Preliminary preprint}\cfoot{\thepage}\setlength{\headheight}{14pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\F}{\mathbb F}\newcommand{\Z}{\mathbb Z}\newcommand{\LM}{\operatorname{LMlt}}\newcommand{\Mlt}{\operatorname{Mlt}}\newcommand{\Sym}{\operatorname{Sym}}\newcommand{\Aut}{\operatorname{Aut}}\newcommand{\End}{\operatorname{End}}\newcommand{\cl}{\operatorname{cl}}
+\title{\Large\bfseries Cyclic Quotient Enlargement, Translation-Graph Presentations and Finite-Structure Results in Loop Theory}
+\author{João Víctor de Mello}
+\date{30 November 2026}
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+\begin{abstract}
+We establish several results motivated by the open-problem compilation in loop and quasigroup theory. First, cyclic pullbacks of known abelian-by-cyclic Moufang loops produce nonassociative examples with normal elementary abelian subgroup of odd order and cyclic quotient of every order divisible by three, with coprime orders when the parameters are coprime. This answers negatively both parts of Kinyon's question in its literal formulation. Second, a spanning-tree construction on a translation graph gives a presentation of an $m$-generated finite Moufang loop of order $n$ with at most $(2m-1)n+1$ relations in the Moufang variety. Third, a finite left Bol loop with nilpotent left multiplication group splits into prime-power factors, with an exact decomposition of that group. Fourth, a finite-over-center argument proves finiteness of simple paramedial quasigroups. Finally, a directed-cycle development constructs two related Latin operations on a set of order 14; this is stated separately from the ambiguous core question. All proofs are unconditional modulo the cited established results; priority is not asserted, and some conclusions are independently known.
+\end{abstract}
+\noindent\textbf{2020 MSC:} 20N05, 05B15, 20D15, 16D60.\\
+\textbf{Keywords:} Moufang loop, Bol loop, cyclic pullback, presentation, paramedial quasigroup, Latin square.
+
+\section{Introduction and scope}
+A loop is a quasigroup with a two-sided identity, and its left and right translations are permutations. A Moufang loop satisfies the middle Moufang identity $(ab)(za)=a((bz)a)$, and a left Bol loop satisfies $x(y(xz))=(x(yx))z$. We use standard consequences of these identities, including flexibility and the inverse property for Moufang loops, and the left inverse property and left power alternativity for left Bol loops.
+
+The online compilation \cite{wiki} contains several questions originating at conferences on loops and quasigroups. We address selected literal formulations rather than asserting that every listed problem is unresolved today. Section~\ref{sec:cyclic} provides the strongest new candidate of this note, a uniform quotient-enlargement construction built on published examples. Sections~\ref{sec:pres}--\ref{sec:para} give independent structural arguments. Section~\ref{sec:latin} records an explicit finite certificate, without identifying its derived operation with a differently defined quasigroup core.
+
+\section{Cyclic quotient enlargement}\label{sec:cyclic}
+Kinyon's problem, reproduced in \cite[Problem 1]{gz}, asks whether a Moufang loop with a normal abelian subgroup of odd order and cyclic quotient of order exceeding three must be associative, and whether coprimality of the two orders forces associativity.
+
+\begin{lemma}[Cyclic pullback]
+Let $Q$ be a nonassociative Moufang loop with a surjective homomorphism $\pi:Q\to C_d$ and kernel $N$. For any positive integer $m$ divisible by $d$, there exists a nonassociative Moufang loop $L_m$ with normal subloop $M\cong N$ and $L_m/M\cong C_m$. If $Q$ is finite, $|L_m|=m|N|$.
+\end{lemma}
+\begin{proof}
+Write cyclic groups additively and let $\rho:C_m\to C_d$ be reduction modulo $d$. Define the fiber product
+\[
+ L_m=\{(q,i)\in Q\times C_m:\pi(q)=\rho(i)\}.
+\]
+The equality of the two homomorphism values is preserved by multiplication and both divisions, so $L_m$ is a subloop of a direct product of Moufang loops. Both coordinate projections are surjective: use surjectivity of $\rho$ for the first, and of $\pi$ for the second. The kernel of the second projection is $M=N\times\{0\}$. The quotient is therefore $C_m$. If $L_m$ were associative, its homomorphic image $Q$ would be associative, a contradiction. Each fiber over $C_m$ has size $|N|$ in the finite case.
+\end{proof}
+
+\begin{theorem}\label{thm:kinyon}
+Let $p$ be a prime congruent to $1$ modulo $3$ and let $m$ be a positive multiple of $3$. There exists a finite nonassociative Moufang loop $L_m$ of order $mp^3$ with
+\[
+ M\trianglelefteq L_m,\qquad M\cong C_p^3,\qquad L_m/M\cong C_m.
+\]
+If $m>3$ and $p\nmid m$, this loop is a counterexample to both parts of Kinyon's problem. For every multiple $m>3$ of $3$ one may choose such a prime $p$ coprime to $m$.
+\end{theorem}
+\begin{proof}
+Choose $r_0\in\F_p^\times$ of order three and put $D=\langle r_0\rangle$. By the construction of Grishkov and Zavarnitsine \cite[(1)]{gz}, the set $Q=D\times\F_p^3$ with multiplication
+\begin{align*}
+(r,x,y,z)(s,a,b,c)=\bigl(&rs,x+ra,y+rb,\\
+ &sz+c+(1-2r^{-1}s)xb-ay\bigr)
+\end{align*}
+is a Moufang loop. The first coordinate is a homomorphism onto $D\cong C_3$. On the kernel, the law on triples is
+\[
+(x,y,z)(a,b,c)=(x+a,y+b,z+c-xb-ay).
+\]
+The map $(x,y,z)\mapsto(x,y,z+xy)$ identifies this kernel with the additive group $\F_p^3$. For $u=(1,1,0,0)$, $v=(1,0,1,0)$, $w=(r_0,0,0,0)$, the fourth coordinates of $(uv)w$ and $u(vw)$ are respectively $-r_0$ and $1-2r_0$. Their difference is $r_0-1\ne0$. Hence $Q$ is nonassociative. Apply the preceding lemma. The last assertion follows from infinitude of primes congruent to $1$ modulo $3$ (Dirichlet's theorem, or the elementary cyclotomic proof for this progression).
+\end{proof}
+\begin{corollary}
+Both questions of Kinyon have negative answers. In particular, there are examples of orders $2058$ and $3087$ with normal $C_7^3$ and respective cyclic quotients $C_6$ and $C_9$.
+\end{corollary}
+\begin{proof}
+Take $p=7$ and $r_0=2$. For $m=6$, the pullback is also isomorphic to $Q\times C_2$ by the Chinese remainder theorem. For $m=9$ the pullback is used directly. Both quotient orders are coprime to $343$, and $343\cdot6=2058$, $343\cdot9=3087$.
+\end{proof}
+\begin{remark}
+The argument concerns the question as stated, without additional restrictions such as direct indecomposability or a quotient of prime order. The underlying Moufang loops are published constructions. The cyclic pullback is an elementary operation, and no claim of priority is made for this consequence.
+\end{remark}
+
+\section{Linear-size presentations from translation graphs}\label{sec:pres}
+For an element $a$ of a Moufang loop, write $L_a(x)=ax$ and $R_a(x)=xa$. Composition of permutations acts from right to left. The middle Moufang identity and its opposite give
+\begin{equation}\label{eq:translations}
+ L_{ab}=L_aR_aL_bR_a^{-1},\qquad
+ R_{ab}=R_bL_bR_aL_b^{-1}.
+\end{equation}
+Indeed, $L_{ab}R_a(z)=a((bz)a)$; the second identity follows by applying the first in the opposite loop. The inverse property also yields $L_{a^{-1}}=L_a^{-1}$ and $R_{a^{-1}}=R_a^{-1}$.
+
+\begin{theorem}\label{thm:presentation}
+Let $Q$ be a finite Moufang loop of order $n$ generated by $m\ge 1$ elements. In the variety of Moufang loops, $Q$ has a presentation on these generators with at most $(2m-1)n+1$ additional defining relations. The presentation is algorithmically obtainable from the multiplication and division tables.
+\end{theorem}
+\begin{proof}
+Let $s_1,\ldots,s_m$ generate $Q$. Form the labeled directed multigraph with vertices $Q$ and edges $x\to s_ix$ and $x\to xs_i$, for every $x$ and $i$. The group generated by $L_{s_i},R_{s_i}$ contains the translations of every element: by \eqref{eq:translations} and the inverse identities the elements whose two translations lie in this group form a subloop containing the generators. It follows that the group acts transitively, and that the underlying undirected graph is connected.
+
+Choose a spanning tree rooted at the identity $e$. To each vertex $x$ assign a term $w_x$ in the generators by reading its unique tree path from $e$, starting at $w_e=1$. A forward left edge applies $s_i$ on the left, a backward left edge applies $s_i^{-1}$ on the left, and similarly for right edges. These are valid terms in the loop variety, and their evaluations in $Q$ are exactly $x$.
+
+Define $P$ by the following relations in the variety of Moufang loops:
+\begin{equation}\label{eq:relations}
+ s_iw_x=w_{s_ix},\qquad w_xs_i=w_{xs_i}\qquad(x\in Q,\ 1\le i\le m).
+\end{equation}
+For each tree edge its relation follows from the definition of the corresponding term, using the inverse property if the tree path traverses it backward. Omit these $n-1$ relations. Evaluation in $Q$ defines a surjective homomorphism $P\to Q$; thus the terms $w_x$ represent distinct elements of $P$.
+
+Put $W=\{w_x:x\in Q\}\subseteq P$. By \eqref{eq:relations}, the translations of the generators and their inverses preserve $W$ setwise. Consequently every translation $L_{w_x},R_{w_x}$ lies in the subgroup generated by these translations in $P$, by induction along the tree using \eqref{eq:translations}. Both translations of every member of $W$ therefore preserve $W$ bijectively. This makes $W$ a subloop (closure under both divisions follows from the inverse permutations). It contains $1$ and all generators since $s_i=s_iw_e\in W$. Hence $P=W$, and the evaluation map is an isomorphism. The number of retained relations is at most $2mn-(n-1)$.
+\end{proof}
+
+\begin{corollary}
+For every finite field of order $q$, the Paige loop has a presentation with three generators and at most
+\[
+ 5\frac{q^3(q^4-1)}{\gcd(2,q-1)}+1
+\]
+additional relations in the Moufang variety.
+\end{corollary}
+\begin{proof}
+The finite nonassociative simple Moufang loops are precisely the Paige loops; their orders are $q^3(q^4-1)/\gcd(2,q-1)$, and every Paige loop is three-generated \cite{paige,gens}. Apply Theorem~\ref{thm:presentation}.
+\end{proof}
+
+\begin{center}
+\begin{tabular}{rrr}\toprule
+$q$ & Loop order & Relation upper bound\\\midrule
+2&120&601\\
+3&1080&5401\\
+4&16320&81601\\
+5&39000&195001\\
+7&411600&2058001\\\bottomrule
+\end{tabular}
+\end{center}
+\begin{remark}
+This construction bounds the number of relations, not their total written length, and establishes neither optimality nor a short uniform structural presentation in the stronger possible interpretation of the conference problem. In particular, it does not establish minimality of presentations for $M(G,2)$.
+\end{remark}
+
+\section{Nilpotent left multiplication groups}\label{sec:bol}
+\begin{theorem}\label{thm:bol}
+Suppose $Q$ is a finite left Bol loop and $G=\LM(Q)$ is nilpotent. Then there are subloops $Q_p$, indexed by primes dividing $|Q|$, such that
+\[
+ Q\cong\prod_p Q_p,\qquad |Q_p|\text{ is a power of }p,
+ \qquad G\cong\prod_p\LM(Q_p),
+\]
+with $\LM(Q_p)$ a $p$-group. In particular, for nontrivial $Q$,
+$\cl(G)=\max_p\cl(\LM(Q_p))$.
+\end{theorem}
+\begin{proof}
+Let $K=\{L_x:x\in Q\}\subseteq G$. The left Bol identity gives $L_xL_yL_x=L_{x(yx)}$. Thus $K$ is closed under nonnegative powers (start with the identity and $L_x$, and use the displayed identity inductively), and under all integer powers by finiteness. Let $G=\prod_p G_p$ be the direct product of its Sylow subgroups. For each $g\in K$, its $p$-component $g_p$ is a power of $g$, by the Chinese remainder theorem applied to the relatively prime component orders. Therefore $g_p\in K$.
+
+Let $H$ be the stabilizer of the identity. It decomposes as $H=\prod_p H_p$ for $H_p=H\cap G_p$; indeed, the components of every member of $H$ are powers of that member. Identify $Q$ with the left cosets $G/H$ via $gH\mapsto g(e)$. This is a bijection because the action is transitive. Thus the set $Q$ identifies with $\prod_p G_p/H_p$ and the group action is coordinatewise.
+
+For each prime $p$, let $Q_p$ be the subset of cosets supported on the $p$-coordinate (all other coordinates equal the identity coset). For $x\in Q$, the $p$-component of $L_x$ lies in $K$ and carries $e$ to the point $x_p$ with that supported coordinate. Hence it equals $L_{x_p}$, by uniqueness of translations. This proves $L_x=\prod_p L_{x_p}$, which in coset coordinates says the loop operation is coordinatewise. Each $Q_p$ is closed under multiplication and, by finiteness and the presence of $e$, is a subloop. Its order is $[G_p:H_p]$.
+
+Projecting the translations generating $G$ onto $G_p$ shows that $G_p$ is generated by $L_{x_p}$ for $x_p\in Q_p$. Its action on $Q_p$ is faithful: an element acting trivially on that coordinate also acts trivially on all other coordinates and hence on $Q$. Its restriction is therefore isomorphic to $\LM(Q_p)$. If $Q_p$ is trivial then $G_p$ is trivial, so the nontrivial factors are indexed precisely by primes dividing $|Q|$. The formula for the nilpotency class follows from that of direct products of groups.
+\end{proof}
+
+\begin{corollary}
+For any loop $Q$, if $\LM(Q)$ is abelian then $Q$ is an abelian group. If $Q$ is a nontrivial finite loop with nilpotent $\LM(Q)$, then its right nucleus is nontrivial.
+\end{corollary}
+\begin{proof}
+If all left translations commute, evaluating $L_xL_y=L_yL_x$ at $e$ gives $xy=yx$. Then $(xy)z=z(xy)=L_zL_x(y)=L_xL_z(y)=x(yz)$.
+
+For the second assertion let $\sigma\in Z(\LM(Q))$. For all $x$, $\sigma(x)=\sigma L_x(e)=L_x\sigma(e)=x\sigma(e)$. Thus $\sigma=R_a$ where $a=\sigma(e)$. Commutation with $L_x$ is equivalent to $(xy)a=x(ya)$ for all $x,y$, namely $a\in N_\rho(Q)$, the right nucleus. The map $\sigma\mapsto\sigma(e)$ is injective on the center, giving $|Z(\LM(Q))|\le |N_\rho(Q)|$. A nontrivial finite nilpotent group has nontrivial center, as required.
+\end{proof}
+\begin{remark}
+The decomposition theorem is a one-sided translation-group counterpart of classical prime decompositions for finite loops with nilpotent full multiplication group (see \cite{nilpotence}). It does not claim central nilpotency of all left Bol loops or a bound on their central nilpotency class.
+\end{remark}
+
+\section{Simple paramedial quasigroups are finite}\label{sec:para}
+A paramedial quasigroup satisfies $(xy)(zu)=(uy)(zx)$. By the classical affine representation theorem \cite{paramedial}, it can be written as $x*y=\alpha(x)+\beta(y)+c$ over an abelian group $A$, where $\alpha,\beta\in\Aut(A)$ satisfy $\alpha^2=\beta^2$. We prove the finiteness consequence by an elementary central ring argument.
+
+\begin{theorem}
+Every simple paramedial quasigroup is finite. More precisely, in the affine representation of a nontrivial simple paramedial quasigroup, there is a finite field $C$ acting on $A$ with $\dim_C A\le4$.
+\end{theorem}
+\begin{proof}
+The one-element case is immediate. Otherwise, let $R=\Z[\alpha^{\pm1},\beta^{\pm1}]\subseteq\End(A)$ be the unital subring generated by the indicated endomorphisms. Every $R$-submodule $B$ of $A$ defines a congruence by $x\sim y$ if $x-y\in B$; compatibility with multiplication and both divisions follows from stability under $\alpha^{\pm1}$ and $\beta^{\pm1}$. Simplicity implies that $A$ is a simple left $R$-module.
+
+Put $t=\alpha^2=\beta^2$ and $u=\alpha\beta+\beta\alpha$. Both commute with $\alpha$ and $\beta$; for example $\alpha u=\alpha^2\beta+\alpha\beta\alpha=u\alpha$ since $t$ commutes with $\beta$. Let $C=\Z[t,t^{-1},u]$, a central commutative subring of $R$. Using $\alpha^{-1}=t^{-1}\alpha$, $\beta^{-1}=t^{-1}\beta$, and $\beta\alpha=u-\alpha\beta$, we obtain
+\[
+ R=C\,1+C\alpha+C\beta+C\alpha\beta.
+\]
+Indeed this $C$-span contains $1$ and is stable under right multiplication by each generator and its inverse. Since a nonzero simple module is cyclic, $A$ is generated by at most four elements over $C$. Moreover the action of $C$ on $A$ is faithful, because $C$ is a subring of $\End(A)$.
+
+For any maximal ideal $\mathfrak m$ of $C$, $\mathfrak m A$ is an $R$-submodule, so is either zero or $A$. The latter possibility contradicts faithfulness and finite generation: by the determinant trick applied to a finite set of $C$-generators, $\mathfrak m A=A$ implies that some $1-b$ with $b\in\mathfrak m$ annihilates $A$. Faithfulness would give $1=b\in\mathfrak m$, impossible. Hence $\mathfrak m A=0$, and faithfulness gives $\mathfrak m=0$. Therefore $C$ is a field.
+
+As a field finitely generated as a ring over $\Z$, $C$ is finite (the standard weak Nullstellensatz for finitely generated $\Z$-algebras). For completeness, in characteristic zero Zariski's lemma over $\mathbb Q$ would make $C$ a number field. A finite set of algebraic generators lies in $\mathcal O_C[1/N]$ for some nonzero integer $N$, whereas a characteristic-zero field contains $1/\ell$ for every prime $\ell$, including those not dividing $N$. This is impossible. In positive characteristic, Zariski's lemma over the prime field implies that $C$ is a finite extension of that field. Therefore $|A|\le |C|^4<\infty$.
+\end{proof}
+\begin{remark}
+An independent public formalization of this finiteness conclusion is already available \cite{priorpara}. The proof here is not presented as a first solution. The affine representation theorem and ring-theoretic tools used above are standard.
+\end{remark}
+
+\section{A directed-cycle construction at order 14}\label{sec:latin}
+We record a separate finite construction of a quasigroup $f$ whose derived operation $g(x,y)=f(y,f(x,y))$ is also a quasigroup. This precise statement is independent of any convention for quasigroup subtraction or division. Related recursive-code existence questions are discussed by Klimov \cite{klimov}.
+
+\begin{theorem}
+There exist Latin operations $f,g$ on a common set of order $14$ such that $g(x,y)=f(y,f(x,y))$ for every pair of elements.
+\end{theorem}
+\begin{proof}
+Let $X=\Z_{11}\cup\{\infty_1,\infty_2,\infty_3\}$ and take the four oriented cycles
+\begin{align*}
+ B_1&=(\infty_1,0,1,3),&B_2&=(\infty_2,0,3,10),\\
+ B_3&=(\infty_3,0,4,9),&B_4&=(0,6,4,1).
+\end{align*}
+Develop each by all eleven translations on the finite vertices, fixing the infinity symbols. For each distance $k=1,2,3$ in the cyclic order, the differences of ordered pairs of finite vertices in the base cycles are listed below, modulo eleven.
+\begin{center}
+\begin{tabular}{lccc}\toprule
+Cycle & $k=1$ & $k=2$ & $k=3$\\\midrule
+$B_1$&1,2&3,8&10,9\\
+$B_2$&3,7&10,1&8,4\\
+$B_3$&4,5&9,2&7,6\\
+$B_4$&6,9,8,10&4,6,7,5&1,5,2,3\\\bottomrule
+\end{tabular}
+\end{center}
+Each column contains each nonzero residue exactly once. For a fixed distance $k$, every ordered pair of distinct finite vertices therefore occurs exactly once in the developed cycles, with its second vertex $k$ positions after the first. Also every ordered pair involving one finite vertex and one infinity symbol occurs exactly once at each distance: each infinity symbol appears in just one base cycle and the prescribed finite vertex runs over all residues by development. Denote the set of these covered ordered pairs by $E$.
+
+For every cyclic rotation $(a,b,c,d)$ of each developed cycle define $f(a,b)=c$. The distance-one property makes this well-defined on $E$. Fill the remaining pairs by $f(x,x)=x$ for finite $x$, and $f(\infty_{i+1},\infty_{j+1})=\infty_{1+(i+j\bmod3)}$ for $i,j\in\{0,1,2\}$. The row pairs $(a,c)$ are at distance two and column pairs $(b,c)$ are at distance one. Each ranges exactly once over $E$; the remaining pairs are supplied by the finite diagonal and the infinity block. Thus $f$ is Latin.
+
+For the derived operation, the same cycle gives $g(a,b)=f(b,c)=d$. Its row pairs $(a,d)$ and column pairs $(b,d)$ occur at distances three and two, respectively. Again both sets range exactly once over $E$. On the finite diagonal $g(x,x)=x$, while on the infinity block the induced rule is $i+2j\pmod3$, Latin because two is invertible modulo three. Thus $g$ is also Latin.
+\end{proof}
+\begin{remark}
+The accompanying Python script checks the three difference lists, every table assignment, and every row and column of both Latin squares; the two tables are also supplied as CSV files. This confirms the stated operation exactly. It does not certify an equivalence with the core operation in \cite{wiki}, nor resolve all the exceptional alphabet sizes. Historical priority of the cycle system is not established.
+\end{remark}
+
+\section{Conclusion and status of claims}
+The cyclic pullback answers both parts of Kinyon's question as literally formulated, and works for quotient order nine as well as six. The translation-graph method supplies a linear bound on relation counts for all finite Moufang loops. The prime-factor decomposition concerns the left multiplication group alone. The paramedial result is an independent derivation of a conclusion already reported elsewhere. The order-14 construction is a verifiable, precisely specified Latin-pair result. No assertion is made here about the unresolved Frattini, embedding, Burnside, Sanov--Hall, or free-loop torsion problems, and no assertion of priority or peer-review acceptance is made. This preliminary manuscript requires independent specialist review; the finite certificates were tested using Python, not formally certified in Lean.
+
+\begin{thebibliography}{99}
+\bibitem{gz} A. N. Grishkov and A. V. Zavarnitsine, \emph{Abelian-by-cyclic Moufang loops}, Communications in Algebra (2013), DOI: \href{https://doi.org/10.1080/00927872.2012.655436}{10.1080/00927872.2012.655436}; \href{https://arxiv.org/abs/1202.3228}{arXiv:1202.3228} (2012).
+\bibitem{gens} P. Vojt\v{e}chovsk\'y, \emph{Generators for finite simple Moufang loops} (2003), \href{https://arxiv.org/abs/math/0701701}{arXiv:math/0701701}.
+\bibitem{paige} P. Vojt\v{e}chovsk\'y, \emph{Octonions, simple Moufang loops and triality}, Quasigroups and Related Systems 10 (2003), \href{https://www.math.md/en/publications/qrs/issues/v10-n1/10596/}{journal record}.
+\bibitem{nilpotence} \emph{Three concepts of nilpotence in loops}, Results in Mathematics (2023), DOI: \href{https://doi.org/10.1007/s00025-023-01882-x}{10.1007/s00025-023-01882-x} (discussion of Wright's prime decomposition).
+\bibitem{paramedial} \v{Z}. Semani\v{s}inov\'a, \emph{Paramedial quasigroups of prime and prime square order}, \href{https://arxiv.org/abs/2006.05823}{arXiv:2006.05823} (2020), affine representation and references therein.
+\bibitem{priorpara} \emph{Infinite simple paramedial quasigroups proof}, public Lean project, \href{https://github.com/adrunkhuman/infinite-simple-paramedial-quasigroups-proof}{GitHub repository}; cited as a reported independent formalization, not audited here.
+\bibitem{klimov} P. I. Klimov, \emph{On the construction of recursively differentiable quasigroups and an example of a recursive $[4,2,3]_{26}$-code}, Diskret. Mat. 38 (2026), no. 3, 54--68; \href{https://arxiv.org/abs/2604.01105}{arXiv:2604.01105}.
+\bibitem{wiki} Wikipedia contributors, \emph{List of problems in loop theory and quasigroup theory}, \url{https://en.wikipedia.org/wiki/List_of_problems_in_loop_theory_and_quasigroup_theory}. Online compilation; accessed 30 November 2026.
+\end{thebibliography}
+\end{document}
