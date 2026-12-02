@@ -1,0 +1,77 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{A Four-Block Graphon Counterexample to the Lee--Noel Paw-Pair Conjecture}
+\author{Jo\~ao V\'ictor de Mello}
+\date{December 2, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Lee and Noel conjectured that the disjoint union of two copies of the paw graph is common. We give an explicit rational four-block graphon whose paw density and complementary paw density both equal $8371849/134217728<1/16$. Multiplicativity of homomorphism densities then gives a counterexample to the conjecture and proves that the disjoint union of any positive number of paws is uncommon. All numerical inequalities in the proof are exact.
+\end{abstract}
+
+\section{Introduction}
+For a finite simple graph $H$, a graphon is a symmetric measurable function $W:[0,1]^2\to[0,1]$, and its homomorphism density is
+\[
+ t(H,W)=\int_{[0,1]^{V(H)}}\prod_{uv\in E(H)}W(x_u,x_v)\,\prod_{u\in V(H)}dx_u.
+\]
+A graph $H$ is common if $t(H,W)+t(H,1-W)\ge 2^{1-|E(H)|}$ for every graphon $W$; see \cite{LN}. Let $P$ be the paw, with vertex set $\{1,2,3,4\}$ and edge set $\{12,23,31,14\}$. Lee and Noel asked whether $P\sqcup P$ is common (Conjecture 7.1 in arXiv version 3, Conjecture 46 in the published article). The paw itself was already known to be uncommon, as noted in \cite{LN}; the question about its disjoint powers is distinct.
+
+\begin{theorem}\label{thm:main}
+There is a graphon $W$ satisfying
+\[
+ t(P,W)=t(P,1-W)=\frac{8371849}{134217728}<\frac1{16}.
+\]
+In particular, for every positive integer $k$, the disjoint union $kP$ of $k$ paws is uncommon. Hence the Lee--Noel paw-pair conjecture is false.
+\end{theorem}
+
+\section{Exact construction and proof}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Partition $[0,1]$ into four measurable intervals of measure $1/4$ and define $W$ on the corresponding rectangles by the matrix $M/64$, where
+\[
+ M=\begin{pmatrix}
+61&1&32&32\\1&61&32&32\\32&32&3&63\\32&32&63&3
+\end{pmatrix}.
+\]
+The matrix is symmetric and all entries are between $0$ and $64$, so $W$ is a graphon. The permutation $\sigma=(1\ 3)(2\ 4)$ satisfies $M_{\sigma(i),\sigma(j)}=64-M_{ij}$. Permuting the four intervals is measure-preserving and transforms $W$ into $1-W$. In particular, $t(P,W)=t(P,1-W)$.
+
+Writing $r_i=\sum_{j=1}^4 M_{ij}$, the finite expansion of the integral gives
+\begin{align*}
+ t(P,W)&=\frac{1}{4^4\,64^4}\sum_{i,j,k,\ell=1}^{4}M_{ij}M_{jk}M_{ki}M_{i\ell}\\
+ &=\frac{\sum_{i=1}^4 r_i(M^3)_{ii}}{4^4\,64^4}.
+\end{align*}
+The row sums are $(126,126,130,130)$ and direct multiplication yields
+\[
+ M^2=\begin{pmatrix}
+5770&2170&4096&4096\\2170&5770&4096&4096\\4096&4096&6026&2426\\4096&4096&2426&6026
+\end{pmatrix}.
+\]
+Hence the diagonal of $M^3$ is $(616284,616284,433060,433060)$. Thus
+\begin{align*}
+ t(P,W)&=\frac{2\cdot126\cdot616284+2\cdot130\cdot433060}{4^4\,64^4}\\
+ &=\frac{267899168}{4294967296}=\frac{8371849}{134217728}\\
+ &=\frac1{16}-\frac{16759}{134217728}<\frac1{16}.
+\end{align*}
+The variables associated with distinct connected components are integrated independently, so Fubini's theorem gives $t(kP,W)=t(P,W)^k$, and the same holds for $1-W$. Since $|E(kP)|=4k$,
+\[
+ t(kP,W)+t(kP,1-W)=2\left(\frac{8371849}{134217728}\right)^k<2^{1-4k}.
+\]
+This violates the defining commonality inequality for every $k\ge1$. Taking $k=2$ proves the claimed counterexample.
+\end{proof}
+
+\section{Quantitative certificate and reproducibility}
+For two paws, the witness has monochromatic density
+\[
+ \frac{70087855678801}{9007199254740992}<\frac1{128}.
+\]
+The deficit from $1/128$ is positive because $8371849<8388608$. The accompanying Python script independently enumerates the $4^4$ assignments of paw vertices to blocks, verifies the complementary matrix identity and compares exact rational densities. The proof itself does not depend on software. An optional Lean file records the finite arithmetic certificate; it is not a formalization of graphon integration.
+
+\paragraph{Scope.} This note supplies a concrete mathematical counterexample to the stated conjecture. It makes no claim of independently established priority or peer review.
+
+\begin{thebibliography}{9}
+\bibitem{LN} J.-b. Lee and J. A. Noel, \emph{Disconnected Common Graphs via Supersaturation}, Electronic Journal of Combinatorics \textbf{33}(2) (2026), Paper 2.1. \href{https://doi.org/10.37236/12664}{doi:10.37236/12664}; \href{https://arxiv.org/abs/2303.09296}{arXiv:2303.09296}, version 3, December 8, 2025.
+\end{thebibliography}
+\end{document}
