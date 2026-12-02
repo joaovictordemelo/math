@@ -1,0 +1,69 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\title{An Averaging Proof of the Cyclic Interval\\Conjecture for Odd Cycles}
+\author{Jo\~ao V\'ictor de Mello}
+\date{2 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We establish the cyclic interval inequality conjectured by Fokam Souop Rigobert and Bitjoka Laurent. A double-counting argument with a parity-dependent choice of interval length yields a uniform proof for every odd cyclic group. As a consequence, the minimum dimension of an isometric embedding of the odd cycle $C_{2d+1}$ into a binary Cayley graph is $2d$. The argument is elementary and independent of computational verification.
+\end{abstract}
+\noindent\textbf{Keywords:} cyclic intervals, odd cycles, binary Cayley graphs, isometric embeddings.\\
+\textbf{MSC 2020:} 05C12, 05C25, 05A20.
+
+\section{The cyclic interval inequality}
+The cyclic interval conjecture appears as Conjecture 2.41 in \cite{FSB} and is catalogued as MathDB problem 375643 \cite{MathDB}. We use $\mathbb Z_m=\mathbb Z/m\mathbb Z$ and write $A\triangle W$ for symmetric difference. For $1\leq \ell<m$, let $W_{j,\ell}=\{j,j+1,\ldots,j+\ell-1\}\subseteq\mathbb Z_m$.
+
+\begin{theorem}\label{thm:interval}
+Let $m=2d+1$ be odd, $d\geq1$, and let $\varnothing\ne A\subsetneq\mathbb Z_m$. There is a cyclic interval $W$ of length $d$ or $d+1$ such that
+\begin{equation}\label{eq:main}
+|W\triangle A|<\min\{|W|,m-|W|\}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Put $a=|A|$. For every $\ell$, each residue is contained in exactly $\ell$ of the $m$ intervals $W_{j,\ell}$. Counting incidences gives
+\begin{equation}\label{eq:average}
+\sum_{j\in\mathbb Z_m}|A\cap W_{j,\ell}|=\ell a.
+\end{equation}
+If $a$ is odd, choose $\ell=d$. The average is
+\[\frac{da}{m}=\frac a2-\frac{a}{2m}>\frac{a-1}{2},\]
+since $a<m$. Hence some $W=W_{j,d}$ has $|A\cap W|\geq(a+1)/2$, by integrality. Thus $|A\triangle W|=a+d-2|A\cap W|\leq d-1$.
+
+If $a$ is even, choose $\ell=d+1$. Now the average is
+\[\frac{(d+1)a}{m}=\frac a2+\frac{a}{2m}>\frac a2,\]
+since $a>0$. Some $W=W_{j,d+1}$ therefore has $|A\cap W|\geq a/2+1$, giving $|A\triangle W|\leq a+d+1-(a+2)=d-1$.
+In both cases $\min\{|W|,m-|W|\}=d$, proving \eqref{eq:main}.
+\end{proof}
+\noindent The case $m=1$ is vacuous because there is no nonempty proper subset. The even-cardinality case can equivalently be deduced from the odd-cardinality case by complementing both sets.
+
+\section{Binary isometric embedding dimension}
+A binary Cayley graph has vertex set $\mathbb F_2^k$ and a generating set $S\subseteq\mathbb F_2^k\setminus\{0\}$; two vertices are adjacent when their difference belongs to $S$. Let $k_{\min}(G)$ be the minimum such $k$ admitting an isometric embedding of $G$. We include the reduction from Theorem 2.40 of \cite{FSB}, now applicable to all odd orders, and the matching construction for completeness.
+\begin{theorem}\label{thm:embedding}
+For all $d\geq1$, $k_{\min}(C_{2d+1})=2d$.
+\end{theorem}
+\begin{proof}
+Write $m=2d+1$ and let $\varphi:C_m\to\operatorname{Cay}(\mathbb F_2^k,S)$ be isometric. Label the consecutive vertices $v_i$ cyclically, and set $s_i=\varphi(v_{i+1})+\varphi(v_i)\in S$. Then $\sum_i s_i=0$. The linear map $T:\mathbb F_2^m\to\mathbb F_2^k$ defined by $T(e_i)=s_i$ has the all-ones vector in its kernel.
+
+If $\ker T$ has dimension at least two, it contains an indicator vector of a nonempty proper subset $A\subsetneq\mathbb Z_m$. By Theorem~\ref{thm:interval} choose an interval $W$ satisfying \eqref{eq:main}. Let $u,v$ be the endpoints of the corresponding cycle path. Since $\sum_{i\in A}s_i=0$,
+\[\varphi(u)+\varphi(v)=\sum_{i\in W}s_i=\sum_{i\in W\triangle A}s_i.\]
+The latter sum gives a Cayley walk of length $|W\triangle A|$, contradicting isometry because $d_{C_m}(u,v)=\min\{|W|,m-|W|\}$. Thus $\ker T=\langle(1,\ldots,1)\rangle$, and rank-nullity implies $k\geq m-1$.
+
+Conversely, choose a basis $b_0,\ldots,b_{m-2}$ of $\mathbb F_2^{m-1}$ and put $b_{m-1}=\sum_{i=0}^{m-2}b_i$. Use $S=\{b_0,\ldots,b_{m-1}\}$ and map $v_j$ to $\sum_{i<j}b_i$. The sole nonzero binary dependency is $\sum_i b_i=0$. For a displacement represented by the indicator of an interval $W$, the only binary representations are $W$ and its complement. Any Cayley walk can be reduced to a subset of generators by cancelling repeated occurrences in pairs, so its shortest possible length is $\min\{|W|,m-|W|\}$. This is the cycle distance; in particular, distinct vertices have distinct images. The construction is isometric and attains $k=m-1$.
+\end{proof}
+\begin{corollary}
+In every isometric binary Cayley embedding of an odd cycle the edge-generator map has rank $m-1$. The minimum binary host order is $2^{m-1}$.
+\end{corollary}
+\noindent This conclusion concerns elementary abelian $2$-groups, not arbitrary finite abelian groups: $C_m$ itself is a Cayley graph of $\mathbb Z_m$.
+
+\begin{thebibliography}{9}
+\bibitem{FSB} Fokam Souop Rigobert and Bitjoka Laurent, \emph{Minimal Isometric Embeddings of Graphs into Abelian Groups: Theory, Algorithms, and Applications to Signal Processing over Networks}, arXiv:2606.29391 (2026), Conjecture 2.41. \url{https://arxiv.org/abs/2606.29391}.
+\bibitem{MathDB} MathDB, \emph{Cyclic interval conjecture for odd cycles}, problem 375643. \url{https://mathdb.com/p/375643/cyclic-interval-conjecture-for-odd-cycles}.
+\end{thebibliography}
+\end{document}
