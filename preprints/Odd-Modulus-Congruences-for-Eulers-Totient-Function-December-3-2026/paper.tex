@@ -1,0 +1,100 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{hidelinks,pdfauthor={João Víctor de Mello}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Odd-Modulus Congruences for Euler's Totient Function\\\large A Dirichlet-theorem proof of the Craig--Merca statement}
+\author{João Víctor de Mello}
+\date{December 3, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For positive integers $A,B$ and an odd positive integer $M$, we prove that
+$M$ divides $\varphi(An+B)$ for all $n\geq0$ if and only if it divides
+$\varphi(\gcd(A,B))$. The proof constructs large witnesses having at most
+two prime factors in a reduced progression. The companion Lean 4 source
+is a formalization draft; compiler verification and historical priority
+have not been established.
+\end{abstract}
+\section{Reduced arithmetic progressions}
+We write $\varphi$ for Euler's totient function. We use Dirichlet's theorem
+that every reduced residue class modulo a positive integer contains
+arbitrarily large primes, the Chinese remainder theorem, and the usual
+multiplicativity of $\varphi$. The following establishes the
+nonvanishing statement considered by Craig and Merca \cite{CM}.
+\begin{theorem}\label{th:witness}
+Let $p$ be an odd prime and $A,B,g$ positive integers with $\gcd(A,B)=1$.
+For every $N$ there is an integer $u>N$, $u>B$, such that
+\[
+ u\equiv B\pmod A,\qquad \gcd(u,g)=1,\qquad p\nmid\varphi(u).
+\]
+Moreover, $u$ can be chosen prime or a product of two distinct primes.
+\end{theorem}
+\begin{proof}
+In every case, choose the primes larger than $\max(N,B,g,2)$.
+If $p\nmid A$, the Chinese remainder theorem supplies a reduced class
+modulo $Ap$ given by $q\equiv B\pmod A$ and $q\equiv-1\pmod p$.
+Dirichlet's theorem supplies a prime $q$ in that class. With $u=q$,
+$\varphi(u)=q-1\equiv-2\not\equiv0\pmod p$.
+
+If $p\mid A$ and $B\not\equiv1\pmod p$, choose a prime
+$q\equiv B\pmod A$. Then $\varphi(q)=q-1\equiv B-1\not\equiv0\pmod p$.
+Again take $u=q$.
+
+Finally, suppose $p\mid A$ and $B\equiv1\pmod p$. Choose distinct
+primes $q,r$ with $q\equiv-1\pmod A$ and $r\equiv-B\pmod A$.
+These are reduced classes. The product $u=qr$ is congruent to $B$
+modulo $A$, and both primes are $-1$ modulo $p$. Hence
+\[
+ \varphi(u)=(q-1)(r-1)\equiv4\not\equiv0\pmod p.
+\]
+All chosen primes exceed $g$, so in each case $\gcd(u,g)=1$; the size
+requirements also hold.
+\end{proof}
+\begin{corollary}
+For coprime positive $A,B$ and every odd prime $p$, some $n\geq0$
+satisfies $p\nmid\varphi(An+B)$.
+\end{corollary}
+\begin{proof}
+Take $g=1$ in Theorem~\ref{th:witness} and put $n=(u-B)/A$.
+\end{proof}
+\section{Classification for arbitrary odd moduli}
+\begin{theorem}\label{th:classification}
+For positive integers $A,B$ and odd $M\geq1$,
+\[
+ \left(\forall n\geq0,\ M\mid\varphi(An+B)\right)
+ \quad\Longleftrightarrow\quad M\mid\varphi(\gcd(A,B)).
+\]
+\end{theorem}
+\begin{proof}
+Set $g=\gcd(A,B)$ and $A'=A/g$, $B'=B/g$. Since $g\mid An+B$,
+$\varphi(g)\mid\varphi(An+B)$ by the prime-power formula for the totient.
+This proves sufficiency.
+
+For necessity, let $p^k$ be any prime power dividing $M$. Theorem~\ref{th:witness}
+provides $u\equiv B'\pmod{A'}$, $u>B'$, with $\gcd(u,g)=1$ and
+$p\nmid\varphi(u)$. Writing $u=A'n+B'$ gives
+\[
+ \varphi(An+B)=\varphi(gu)=\varphi(g)\varphi(u).
+\]
+Thus $v_p(\varphi(An+B))=v_p(\varphi(g))$. Universal divisibility by
+$M$ implies $p^k\mid\varphi(g)$. Applying this to every prime-power
+factor of $M$ completes the proof (the case $M=1$ is immediate).
+\end{proof}
+\begin{corollary}
+If $D=\gcd\{\varphi(An+B):n\geq0\}$, then the largest odd divisor of $D$
+is exactly the largest odd divisor of $\varphi(\gcd(A,B))$.
+\end{corollary}
+\section{Formalization and status}
+The accompanying \texttt{Submission.lean} targets the reduced-progression
+statement and its odd prime-power extension using Mathlib's Dirichlet
+theorem. Its intended Lean and Mathlib versions are both 4.19.0. The source
+has not been compiled in the present environment; it must be checked locally
+before being described as formally verified. This note makes no claim of
+historical originality or current open status of the statement.
+\begin{thebibliography}{9}
+\bibitem{CM} W. Craig and M. Merca, \emph{On Ramanujan-type Congruences for Multiplicative Functions}, arXiv:2112.05649, \url{https://arxiv.org/abs/2112.05649}.
+\end{thebibliography}
+\end{document}
